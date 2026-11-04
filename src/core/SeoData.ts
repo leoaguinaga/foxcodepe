@@ -10,7 +10,7 @@ export type SeoPage = {
 export const siteSeo = {
     name: "FoxCode",
     titleTemplate: "%s | FoxCode",
-    defaultTitle: "FoxCode | Desarrollo de software, productos digitales y automatización",
+    defaultTitle: "FoxCode | Desarrollo de software, productos digitales y automatización en Perú",
     defaultDescription:
         "FoxCode diseña y desarrolla software a medida, productos digitales, apps web, apps móviles y automatizaciones para empresas que quieren crecer con tecnología.",
     defaultKeywords: [
@@ -26,7 +26,16 @@ export const siteSeo = {
     locale: "es_PE",
     language: "es-PE",
     author: "FoxCode",
-    email: "contacto@foxcode.com",
+    ogImageAlt: "FoxCode: software a medida, apps web y móviles para empresas en Perú",
+    knowsAbout: [
+        "Desarrollo de software a medida",
+        "Aplicaciones web",
+        "Aplicaciones móviles",
+        "Automatización de procesos",
+        "Diseño UX/UI",
+        "ERP e intranets empresariales",
+    ],
+    email: "foxcode.pe@outlook.com",
     phone: "+51907280391",
     socialLinks: [
         "https://www.instagram.com/foxcode.pe/",
@@ -37,7 +46,7 @@ export const siteSeo = {
 
 export const seoPages = {
     home: {
-        title: "Desarrollo de software y productos digitales en Peru",
+        title: "Software a medida y productos digitales en Perú",
         description:
             "Creamos software a medida, apps web, apps móviles y productos digitales para empresas que necesitan lanzar, automatizar o escalar sus operaciones.",
         path: "/",
@@ -50,7 +59,7 @@ export const seoPages = {
         ],
     },
     services: {
-        title: "Servicios de desarrollo de software, UX/UI, branding y consultoria",
+        title: "Servicios de desarrollo de software, UX/UI y consultoría",
         description:
             "Conoce los servicios de FoxCode: desarrollo de software, desarrollo móvil, diseño UX/UI, branding y consultoría para productos digitales.",
         path: "/servicios",

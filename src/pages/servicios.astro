@@ -6,9 +6,23 @@ import HowWeWork from "@/sections/services/HowWeWork.astro";
 import Models from "@/sections/services/Models.astro";
 import Faq from "@/sections/services/Faq.astro";
 import { seoPages } from "@/core/SeoData";
+import { faqs } from "@/core/OfferData";
+
+const faqJsonLd = {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+};
 ---
 
-<Layout {...seoPages.services}>
+<Layout
+    {...seoPages.services}
+    breadcrumbs={[{ name: "Servicios", path: "/servicios" }]}
+    jsonLd={[faqJsonLd]}
+>
     <Hero />
     <LayerDetail />
     <HowWeWork />

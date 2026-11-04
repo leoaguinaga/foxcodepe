@@ -12,7 +12,7 @@ const projects = await getProjects();
 const example = projects.find((p) => p.data.acceso.tipo === "intranet" && p.data.ui) ?? projects[0];
 ---
 
-<Layout {...seoPages.projects}>
+<Layout {...seoPages.projects} breadcrumbs={[{ name: "Proyectos", path: "/proyectos" }]}>
     <!-- Marca <html> antes de pintar para que los [data-reveal] no parpadeen. -->
     <script is:inline>
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

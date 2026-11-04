@@ -20,6 +20,8 @@ function escapeXml(value: string) {
 export const GET: APIRoute = async () => {
     const siteUrl = getSiteUrl();
     const projectPaths = (await getProjects()).map((p) => `/proyectos/${p.id}`);
+    const priorityOf = (path: string) =>
+        path === "/" ? "1.0" : path.startsWith("/proyectos/") ? "0.6" : path === "/legal" ? "0.3" : "0.8";
     const urls = [...sitemapPages.filter((page) => !page.noindex).map((page) => page.path), ...projectPaths]
         .map((path) => {
             const loc = new URL(path, siteUrl).toString();
@@ -28,7 +30,7 @@ export const GET: APIRoute = async () => {
                 "  <url>",
                 `    <loc>${escapeXml(loc)}</loc>`,
                 "    <changefreq>weekly</changefreq>",
-                "    <priority>0.8</priority>",
+                `    <priority>${priorityOf(path)}</priority>`,
                 "  </url>",
             ].join("\n");
         })

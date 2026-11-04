@@ -9,7 +9,7 @@ import Testimonials from "@/sections/about/Testimonials.astro";
 import { seoPages } from "@/core/SeoData";
 ---
 
-<Layout {...seoPages.about}>
+<Layout {...seoPages.about} breadcrumbs={[{ name: "Nosotros", path: "/nosotros" }]}>
   <!-- Marca <html> antes de pintar para que los [data-reveal] no parpadeen. -->
   <script is:inline>
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -11,6 +11,7 @@ export const GET: APIRoute = () => {
     const body = [
         "User-agent: *",
         "Allow: /",
+        "Disallow: /api/",
         "",
         `Sitemap: ${new URL("/sitemap.xml", siteUrl).toString()}`,
         "",

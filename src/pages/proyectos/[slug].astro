@@ -26,6 +26,11 @@ const d = project.data;
     keywords={[d.nombre, d.sector, d.que, kindLabel(project), ...d.stack]}
     type="article"
     image={d.captura?.src ?? "/og.png"}
+    imageAlt={`Captura de ${d.nombre}`}
+    breadcrumbs={[
+        { name: "Proyectos", path: "/proyectos" },
+        { name: d.nombre, path: `/proyectos/${project.id}` },
+    ]}
 >
     <script is:inline>
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

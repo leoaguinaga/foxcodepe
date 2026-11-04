@@ -9,6 +9,11 @@ import "@/styles/global.css";
 
 interface Props extends Partial<SeoPage> {
 	image?: string;
+	imageAlt?: string;
+	/** Migas de pan sin el inicio (se antepone solo). */
+	breadcrumbs?: { name: string; path: string }[];
+	/** Datos estructurados extra de la página (FAQPage, etc.). */
+	jsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -19,6 +24,9 @@ const {
 	type = "website",
 	noindex = false,
 	image = "/og.png",
+	imageAlt,
+	breadcrumbs = [],
+	jsonLd = [],
 } = Astro.props;
 
 const rawSiteUrl = import.meta.env.PUBLIC_SITE_URL || Astro.site?.toString() || "https://foxcode.pe";
@@ -33,37 +41,76 @@ const robotsContent = noindex
 	? "noindex, nofollow"
 	: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
+const orgId = `${siteUrl}#organization`;
+const siteId = `${siteUrl}#website`;
+const ogImageAlt = imageAlt || (image === "/og.png" ? siteSeo.ogImageAlt : pageTitle);
+
+const breadcrumbList =
+	breadcrumbs.length > 0
+		? {
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				itemListElement: [{ name: "Inicio", path: "/" }, ...breadcrumbs].map((item, index) => ({
+					"@type": "ListItem",
+					position: index + 1,
+					name: item.name,
+					item: new URL(item.path, siteUrl).toString(),
+				})),
+			}
+		: null;
+
 const structuredData = [
 	{
 		"@context": "https://schema.org",
-		"@type": "Organization",
+		"@type": ["Organization", "ProfessionalService"],
+		"@id": orgId,
 		name: siteSeo.name,
+		legalName: siteSeo.name,
+		description: siteSeo.defaultDescription,
 		url: siteUrl,
-		logo: new URL("/favicon-dark.webp", siteUrl).toString(),
+		logo: {
+			"@type": "ImageObject",
+			url: new URL("/favicon-dark.webp", siteUrl).toString(),
+		},
+		image: new URL("/og.png", siteUrl).toString(),
 		email: siteSeo.email,
 		telephone: siteSeo.phone,
+		areaServed: { "@type": "Country", name: "Perú" },
+		address: { "@type": "PostalAddress", addressCountry: "PE" },
+		knowsAbout: siteSeo.knowsAbout,
 		sameAs: siteSeo.socialLinks,
+		contactPoint: {
+			"@type": "ContactPoint",
+			contactType: "sales",
+			email: siteSeo.email,
+			telephone: siteSeo.phone,
+			areaServed: "PE",
+			availableLanguage: ["es"],
+		},
 	},
 	{
 		"@context": "https://schema.org",
 		"@type": "WebSite",
+		"@id": siteId,
 		name: siteSeo.name,
 		url: siteUrl,
 		inLanguage: siteSeo.language,
+		publisher: { "@id": orgId },
 	},
 	{
 		"@context": "https://schema.org",
 		"@type": "WebPage",
+		"@id": `${canonicalUrl}#webpage`,
 		name: pageTitle,
 		description: pageDescription,
 		url: canonicalUrl,
-		isPartOf: {
-			"@type": "WebSite",
-			name: siteSeo.name,
-			url: siteUrl,
-		},
+		isPartOf: { "@id": siteId },
+		about: { "@id": orgId },
+		primaryImageOfPage: { "@type": "ImageObject", url: ogImageUrl },
 		inLanguage: siteSeo.language,
 	},
+	...(breadcrumbList ? [breadcrumbList] : []),
+	...jsonLd.map((item) => ({ "@context": "https://schema.org", ...item })),
 ];
 
 const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c");
@@ -104,19 +151,41 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c
 		<meta property="og:description" content={pageDescription} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:alt" content={ogImageAlt} />
+		{image === "/og.png" && (
+			<>
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+				<meta property="og:image:type" content="image/png" />
+			</>
+		)}
 		<meta property="og:locale" content={siteSeo.locale} />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={pageDescription} />
 		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:image:alt" content={ogImageAlt} />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
+			rel="preload"
+			as="style"
+			href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+		/>
+		<link
 			href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
 			rel="stylesheet"
+			media="print"
+			onload="this.media='all'"
 		/>
+		<noscript>
+			<link
+				href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+				rel="stylesheet"
+			/>
+		</noscript>
 
 		<script is:inline type="application/ld+json" set:html={structuredDataJson} />
 
