@@ -7,8 +7,9 @@
   "resumen": "Panel interno que genera certificados en lote y una consulta pública donde cualquiera verifica la vigencia de un documento.",
   "frase": "Certificados emitidos en lote y verificables por cualquiera.",
   "acceso": {
-    "tipo": "mixto",
-    "etiqueta": "Intranet + consulta pública"
+    "tipo": "enlace",
+    "url": "https://pressig.pe",
+    "etiqueta": "pressig.pe"
   },
   "rol": "Frontend, backend y generador de PDF",
   "stack": [

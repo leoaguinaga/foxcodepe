@@ -7,7 +7,9 @@
   "resumen": "Gestión hotelera completa: calendario de reservas, check-in y check-out, caja, limpieza y conexión con canales de venta.",
   "frase": "Reservas, estadías, caja y limpieza de un hotel en un mismo tablero.",
   "acceso": {
-    "tipo": "demo"
+    "tipo": "enlace",
+    "url": "https://rooms.foxcodepe.com",
+    "etiqueta": "rooms.foxcodepe.com"
   },
   "captura": "../../assets/images/proyectos/foxrooms.webp",
   "rol": "Producto, diseño, frontend y backend",
