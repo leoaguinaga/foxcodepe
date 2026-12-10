@@ -8,8 +8,8 @@
   "frase": "Cada trabajo registrado agenda solo el siguiente mantenimiento.",
   "acceso": {
     "tipo": "enlace",
-    "url": "https://contralio.foxcodepe.com",
-    "etiqueta": "contralio.foxcodepe.com"
+    "url": "https://contralio.app",
+    "etiqueta": "contralio.app"
   },
   "captura": "../../assets/images/proyectos/contralio.webp",
   "rol": "Producto, diseño, frontend y backend",

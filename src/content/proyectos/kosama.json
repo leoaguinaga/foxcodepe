@@ -8,8 +8,8 @@
   "frase": "Un estudio de arquitectura que muestra obra y filtra consultas antes de responder.",
   "acceso": {
     "tipo": "enlace",
-    "url": "https://ko-sama.vercel.app",
-    "etiqueta": "ko-sama.vercel.app"
+    "url": "https://ko-sama.com",
+    "etiqueta": "ko-sama.com"
   },
   "captura": "../../assets/images/proyectos/kosama.webp",
   "rol": "Diseño, frontend y back-office",
