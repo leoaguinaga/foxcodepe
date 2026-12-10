@@ -10,6 +10,8 @@ export default defineConfig({
   // /productos se integró en /proyectos (los productos propios tienen su filtro).
   redirects: {
     "/productos": { status: 301, destination: "/proyectos?f=producto" },
+    // FoxRooms pasó a llamarse Hospedia.
+    "/proyectos/foxrooms": { status: 301, destination: "/proyectos/hospedia" },
   },
   adapter: vercel({
     webAnalytics: {

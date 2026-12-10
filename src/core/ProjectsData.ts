@@ -8,13 +8,23 @@ export async function getProjects() {
     return all.sort((a, b) => a.data.orden - b.data.orden);
 }
 
+/** Enlace público del proyecto, si tiene: el sitio o la parte pública de un mixto. */
+export const publicLink = (p: Project) => {
+    const a = p.data.acceso;
+    if (a.tipo === "enlace") return { url: a.url, etiqueta: a.etiqueta };
+    if (a.tipo === "mixto" && a.url) return { url: a.url, etiqueta: a.sitio ?? new URL(a.url).hostname.replace(/^www\./, "") };
+    return null;
+};
+
+export const classLabel = (p: Project) => (p.data.clase === "sistema" ? "Sistema" : "Web");
+
 export const kindLabel = (p: Project) => (p.data.tipo === "producto" ? "Producto propio" : "Cliente");
 
 // Filtros del índice. El id viaja en ?f= para que un filtro se pueda compartir.
 export const projectFilters = [
     { id: "todos", label: "Todos", test: (_: Project) => true },
-    { id: "enlace", label: "Con enlace", test: (p: Project) => p.data.acceso.tipo === "enlace" },
-    { id: "intranet", label: "Intranets", test: (p: Project) => p.data.acceso.tipo === "intranet" || p.data.acceso.tipo === "mixto" },
+    { id: "sistema", label: "Sistemas", test: (p: Project) => p.data.clase === "sistema" },
+    { id: "web", label: "Webs", test: (p: Project) => p.data.clase === "web" },
     { id: "producto", label: "Productos propios", test: (p: Project) => p.data.tipo === "producto" },
     { id: "cliente", label: "Para clientes", test: (p: Project) => p.data.tipo === "cliente" },
 ] as const;

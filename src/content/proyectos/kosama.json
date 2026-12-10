@@ -2,6 +2,7 @@
   "orden": 9,
   "nombre": "Ko-Sama",
   "tipo": "cliente",
+  "clase": "web",
   "que": "Web y back-office",
   "sector": "Arquitectura",
   "resumen": "Sitio del estudio del Arq. Jorge Guerrero con proyectos, formulario que califica cada consulta y panel para publicar obras.",

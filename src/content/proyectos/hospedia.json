@@ -1,7 +1,8 @@
 {
   "orden": 3,
-  "nombre": "FoxRooms",
+  "nombre": "Hospedia",
   "tipo": "producto",
+  "clase": "sistema",
   "que": "Sistema para hoteles",
   "sector": "Hotelería",
   "resumen": "Gestión hotelera completa: calendario de reservas, check-in y check-out, caja, limpieza y conexión con canales de venta.",
@@ -11,7 +12,7 @@
     "url": "https://rooms.foxcodepe.com",
     "etiqueta": "rooms.foxcodepe.com"
   },
-  "captura": "../../assets/images/proyectos/foxrooms.webp",
+  "captura": "../../assets/images/proyectos/hospedia.webp",
   "rol": "Producto, diseño, frontend y backend",
   "stack": [
     "Next.js",
@@ -22,7 +23,7 @@
   ],
   "encargo": [
     "Los hoteles pequeños manejan reservas en cuadernos, Excel y varias plataformas de venta a la vez, y la caja no cuadra con lo que pasó en recepción.",
-    "FoxRooms junta <strong>reservas, estadías, cobros y limpieza</strong> con un panel distinto para cada rol."
+    "Hospedia junta <strong>reservas, estadías, cobros y limpieza</strong> con un panel distinto para cada rol."
   ],
   "modulos": [
     {
@@ -65,5 +66,6 @@
       "DNI / RUC"
     ]
   },
-  "hero": "en hoteles."
+  "hero": "en hoteles.",
+  "capturaAlt": "Portada de Hospedia con su calendario de reservas por habitación y día"
 }

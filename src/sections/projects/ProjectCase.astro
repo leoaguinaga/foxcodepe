@@ -5,19 +5,27 @@ import ProjectVisual from "./ProjectVisual.astro";
 import RedactedUI from "./RedactedUI.astro";
 import Architecture from "./Architecture.astro";
 import Icon from "./Icon.astro";
-import { kindLabel, projectTitleTransition, type Project } from "@/core/ProjectsData";
+import { Image } from "astro:assets";
+import { kindLabel, projectTitleTransition, publicLink, type Project } from "@/core/ProjectsData";
 
 interface Props { project: Project; next: Project }
 const { project, next } = Astro.props;
 const d = project.data;
 const a = d.acceso;
 const isPublic = a.tipo === "enlace";
-const url = isPublic ? a.etiqueta : a.tipo === "demo" ? `${d.nombre.toLowerCase().replace(/\s+/g, "")} · demo` : "intranet · acceso restringido";
+const site = publicLink(project);
+const PRIVATE = "intranet · acceso restringido";
+const url = site ? site.etiqueta : a.tipo === "demo" ? `${d.nombre.toLowerCase().replace(/\s+/g, "")} · demo` : PRIVATE;
 const drawn = !d.captura && !!d.ui;
+// En «Lo que construimos» va la segunda captura, si la hay; si no, la portada (decorativa).
+const hasDetail = !!d.detalle;
+// Si algún módulo trae su captura, el marco fijo cambia de imagen al recorrer los módulos.
+const modShots = !drawn && d.modulos.some((m) => m.imagen);
+const live = drawn || modShots;
 const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.pantalla ?? 0;
 ---
 
-<article data-pj-case data-drawn={drawn ? "true" : undefined}>
+<article data-pj-case data-drawn={drawn ? "true" : undefined} data-shots={modShots ? "true" : undefined}>
     <header class="pc-head max-xl:px-5">
         <div class="w-full max-w-6xl mx-auto">
             <a class="pc-back" href="/proyectos"><Icon name="left" />Todos los proyectos</a>
@@ -55,16 +63,21 @@ const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.panta
                 <BrowserFrame url={url} data-modframe data-redact={drawn ? "" : undefined}>
                     {drawn && d.ui
                         ? d.ui.pantallas.map((_, i) => <RedactedUI ui={d.ui!} screen={i} hidden={i !== firstScreen} />)
-                        : <ProjectVisual project={project} />}
+                        : modShots
+                          ? d.modulos.map((m, i) => (
+                                <Image class:list={["pc-shotlayer", { on: i === 0 }]} data-shot={i} src={m.imagen ?? d.captura!} alt={m.imagen ? (m.imagenAlt ?? m.titulo) : ""} widths={[640, 960, 1400]} sizes="(min-width: 1152px) 640px, 100vw" loading={i === 0 ? "eager" : "lazy"} />
+                            ))
+                          : <ProjectVisual project={project} which={hasDetail ? "detalle" : "captura"} decorative={!hasDetail} />}
                 </BrowserFrame>
             </div>
             <div>
                 <h2 class="pc-h2 pc-h2-built" data-reveal="up">Lo que construimos</h2>
-                <ul class:list={["pc-mods", { live: drawn }]} data-mods>
+                <ul class:list={["pc-mods", { live }]} data-mods>
                     {d.modulos.map((m, i) => (
-                        <li class:list={["pc-mod", { on: i === 0 }]} data-screen={m.pantalla ?? ""}>
-                            <h3>{m.titulo}</h3>
+                        <li class:list={["pc-mod", { on: i === 0 }]} data-screen={m.pantalla ?? ""} data-i={i}>
+                            <h3><span class="pc-num">{String(i + 1).padStart(2, "0")}</span>{live ? <button type="button" data-pick={i}>{m.titulo}</button> : m.titulo}</h3>
                             <p>{m.texto}</p>
+                            {modShots && m.imagen && <Image class="pc-modimg" src={m.imagen} alt={m.imagenAlt ?? m.titulo} widths={[480, 960]} sizes="100vw" loading="lazy" />}
                         </li>
                     ))}
                 </ul>
@@ -88,21 +101,26 @@ const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.panta
                         <h2>Está en línea. Ábrelo.</h2>
                         <p>Lo que ves en esta página funciona hoy en {a.etiqueta}.</p>
                     </div>
-                    <a class="pc-access-btn" href={a.url} target="_blank" rel="noopener">Visitar {a.etiqueta}<Icon name="ne" /></a>
+                    <a class="pc-access-btn" href={a.url} target="_blank" rel="noopener">Visitar {a.etiqueta}<Icon name="ne" /><span class="sr-only"> (se abre en otra pestaña)</span></a>
                 </div>
             ) : (
                 <div class="pc-access is-locked" data-reveal="up">
                     <div>
-                        <h2>{a.tipo === "demo" ? `Te mostramos ${d.nombre} en vivo.` : `Este sistema vive detrás del login de ${d.nombre}.`}</h2>
+                        <h2>{a.tipo === "demo" ? `Te mostramos ${d.nombre} en vivo.` : "Este sistema vive detrás del login del cliente."}</h2>
                         <p>
                             {a.tipo === "demo"
                                 ? "Agenda una demo guiada de 20 minutos y recorre con nosotros los módulos que te interesan para tu propio proyecto."
                                 : "Te lo mostramos en una demo guiada de 20 minutos, con datos de prueba, recorriendo los módulos que te interesan para tu propio proyecto."}
                         </p>
                     </div>
-                    <button type="button" class="pc-access-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-us-modal" data-hs-overlay="#contact-us-modal">
-                        Agendar demo guiada<Icon name="right" />
-                    </button>
+                    <div class="pc-access-actions">
+                        <button type="button" class="pc-access-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-us-modal" data-hs-overlay="#contact-us-modal">
+                            Agendar demo guiada<Icon name="right" />
+                        </button>
+                        {site && (
+                            <a class="pc-access-alt" href={site.url} target="_blank" rel="noopener">Visitar {site.etiqueta}<Icon name="ne" /><span class="sr-only"> (se abre en otra pestaña)</span></a>
+                        )}
+                    </div>
                 </div>
             )}
         </div>
@@ -128,7 +146,7 @@ const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.panta
     .pc-sub { font-size: clamp(19px, 2vw, 26px); line-height: 1.35; font-weight: 500; color: rgb(255 255 241 / .68); max-width: 34ch; margin-top: 20px; text-wrap: balance; }
     .pc-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(36px, 5vw, 56px); padding-top: 24px; border-top: 1px solid rgb(255 255 241 / .09); }
     .pc-meta div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-    .pc-meta dt { font-size: 13px; color: rgb(255 255 241 / .45); }
+    .pc-meta dt { font-size: 13px; color: rgb(255 255 241 / .58); }
     .pc-meta dd { font-size: 15.5px; line-height: 1.45; }
     @media (max-width: 760px) { .pc-meta { grid-template-columns: 1fr 1fr; } }
 
@@ -144,15 +162,29 @@ const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.panta
     .pc-stick { position: sticky; top: 110px; }
     .pc-h2-built { margin-bottom: 28px; }
     .pc-mod { padding: 26px 0; border-top: 1px solid rgb(255 255 241 / .09); display: flex; flex-direction: column; gap: 10px; transition: opacity .4s cubic-bezier(0.16, 1, 0.3, 1); }
-    .pc-mods.live .pc-mod { min-height: 22vh; opacity: .45; }
-    .pc-mods.live .pc-mod.on { opacity: 1; }
+    .pc-mods.live .pc-mod { min-height: 22vh; }
+    .pc-mods.live .pc-mod h3 { color: rgb(255 255 241 / .58); }
+    .pc-mod h3 { display: flex; align-items: baseline; gap: 14px; }
+    .pc-num { font-family: var(--font-body, inherit); font-size: 13px; letter-spacing: 0; color: rgb(255 255 241 / .4); font-variant-numeric: tabular-nums; }
+    .pc-mods.live .pc-mod.on .pc-num { color: var(--color-primary); }
+    .pc-mod h3 button { font: inherit; color: inherit; text-align: left; padding: 0; background: none; border: 0; cursor: pointer; }
+    .pc-mod h3 button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: 4px; }
+    .pc-mods.live .pc-mod:not(.on) p { color: rgb(255 255 241 / .45); }
+    .pc-modimg { display: none; }
+    :global(.pc-shotlayer) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transform: scale(1.015); transition: opacity .45s cubic-bezier(0.16, 1, 0.3, 1), transform .6s cubic-bezier(0.16, 1, 0.3, 1); }
+    :global(.pc-shotlayer.on) { opacity: 1; transform: none; }
     .pc-mod h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.3vw, 30px); letter-spacing: .01em; transition: color .3s; }
     .pc-mods.live .pc-mod.on h3 { color: var(--color-primary); }
     .pc-mod p { color: rgb(255 255 241 / .68); font-size: 16px; line-height: 1.55; max-width: 46ch; }
     @media (max-width: 860px) {
         .pc-built { grid-template-columns: 1fr; }
         .pc-stick { position: relative; top: 0; }
-        .pc-mods.live .pc-mod { min-height: 0; opacity: 1; }
+        .pc-mods.live .pc-mod { min-height: 0; }
+        .pc-mods.live .pc-mod h3 { color: var(--color-text); }
+        .pc-mods.live .pc-mod:not(.on) p { color: rgb(255 255 241 / .68); }
+        /* En celular cada módulo lleva su captura debajo; el marco fijo muestra solo la portada. */
+        [data-shots] .pc-stick { display: none; }
+        .pc-modimg { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgb(255 255 241 / .09); margin-top: 8px; }
     }
 
     .pc-statement { font-family: var(--font-display); font-size: clamp(30px, 4.8vw, 64px); line-height: 1.08; letter-spacing: .01em; font-weight: 400; color: rgb(255 255 241 / .38); max-width: 24ch; text-wrap: balance; }
@@ -173,16 +205,20 @@ const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.panta
     .pc-access.is-locked p { color: rgb(255 255 241 / .68); }
     .pc-access.is-locked .pc-access-btn { background: var(--color-primary); color: #fff; }
     .pc-access.is-locked .pc-access-btn:hover { background: var(--color-primary-dark); }
-    @media (max-width: 760px) { .pc-access { grid-template-columns: 1fr; } .pc-access-btn { justify-self: start; white-space: normal; } }
+    .pc-access-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+    .pc-access-alt { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 550; color: var(--color-text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 241 / .35); transition: text-decoration-color .2s; }
+    .pc-access-alt:hover { text-decoration-color: currentColor; }
+    .pc-access-alt:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: 6px; }
+    @media (max-width: 760px) { .pc-access { grid-template-columns: 1fr; } .pc-access-btn { justify-self: start; white-space: normal; } .pc-access-actions { align-items: flex-start; } }
 
     .pc-next { display: block; border-top: 1px solid rgb(255 255 241 / .09); padding-block: clamp(48px, 7vw, 96px); }
-    .pc-next small { font-size: 15px; color: rgb(255 255 241 / .45); }
+    .pc-next small { font-size: 15px; color: rgb(255 255 241 / .58); }
     .pc-next-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 9vw, 128px); line-height: .92; letter-spacing: .01em; display: flex; align-items: center; gap: .25em; margin-top: 14px; transition: color .3s; }
     .pc-next-name :global(.pi) { font-size: .55em; transition: transform .5s cubic-bezier(0.16, 1, 0.3, 1); }
     .pc-next:hover .pc-next-name { color: var(--color-primary); }
     .pc-next:hover .pc-next-name :global(.pi) { transform: translateX(.12em); }
     .pc-back:focus-visible, .pc-next:focus-visible, .pc-access-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: 8px; }
-    @media (prefers-reduced-motion: reduce) { .pc-mod, .pc-next-name, .pc-next-name :global(.pi) { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { :global(.pc-shotlayer), .pc-mod, .pc-next-name, .pc-next-name :global(.pi) { transition: none; } }
 </style>
 
 <script>
@@ -197,11 +233,13 @@ const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.panta
         const mods = [...root.querySelectorAll<HTMLElement>("[data-mods] > li")];
         const frame = root.querySelector<HTMLElement>("[data-modframe]");
         const drawn = root.dataset.drawn === "true";
+        const shots = frame ? [...frame.querySelectorAll<HTMLElement>("[data-shot]")] : [];
         const screens = frame ? [...frame.querySelectorAll<HTMLElement>(".rui")] : [];
         let current = screens.findIndex((s) => !s.hidden);
 
         const activate = (li: HTMLElement) => {
             mods.forEach((m) => m.classList.toggle("on", m === li));
+            shots.forEach((s) => s.classList.toggle("on", s.dataset.shot === li.dataset.i));
             if (!drawn || !frame || li.dataset.screen === "") return;
             const next = Number(li.dataset.screen);
             if (next === current || !screens[next]) return;
@@ -214,6 +252,13 @@ const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.panta
             { rootMargin: "-45% 0px -45% 0px" },
         );
         mods.forEach((m) => io.observe(m));
+        // Tocar un módulo lo muestra al instante, sin esperar al scroll.
+        root.querySelectorAll<HTMLButtonElement>("[data-pick]").forEach((b) =>
+            b.addEventListener("pointerdown", () => activate(mods[Number(b.dataset.pick)])),
+        );
+        root.querySelectorAll<HTMLButtonElement>("[data-pick]").forEach((b) =>
+            b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") activate(mods[Number(b.dataset.pick)]); }),
+        );
     }
 
     initCase();

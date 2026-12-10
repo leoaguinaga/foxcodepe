@@ -9,7 +9,7 @@ import { seoPages } from "@/core/SeoData";
 export const prerender = true;
 
 const projects = await getProjects();
-const example = projects.find((p) => p.data.acceso.tipo === "intranet" && p.data.ui) ?? projects[0];
+const example = projects.find((p) => (p.data.acceso.tipo === "intranet" || p.data.acceso.tipo === "mixto") && p.data.ui) ?? projects[0];
 ---
 
 <Layout {...seoPages.projects} breadcrumbs={[{ name: "Proyectos", path: "/proyectos" }]}>

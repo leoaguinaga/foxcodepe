@@ -2,6 +2,7 @@
   "orden": 6,
   "nombre": "Velas Montenegro",
   "tipo": "cliente",
+  "clase": "web",
   "que": "Landing corporativa",
   "sector": "Manufactura",
   "resumen": "Landing de una fábrica de velas de parafina en Chiclayo: catálogo de productos y distribución mayorista en el norte del Perú, con animaciones al hacer scroll.",
@@ -26,7 +27,9 @@
   "modulos": [
     {
       "titulo": "Catálogo de productos",
-      "texto": "Las líneas de velas con sus presentaciones, listas para pedir."
+      "texto": "Las líneas de velas con sus presentaciones, listas para pedir.",
+      "imagen": "../../assets/images/proyectos/modulos/velas-d-1.webp",
+      "imagenAlt": "Catálogo de velas con presentaciones y botón de cotizar"
     },
     {
       "titulo": "Distribución mayorista",

@@ -14,6 +14,8 @@ const proyectos = defineCollection({
             orden: z.number(),
             nombre: z.string(),
             tipo: z.enum(["cliente", "producto"]),
+            // sistema: software con módulos (ERP, SaaS, back-office) · web: sitio o landing
+            clase: z.enum(["sistema", "web"]),
             que: z.string(),
             sector: z.string(),
             resumen: z.string().max(180),
@@ -26,11 +28,17 @@ const proyectos = defineCollection({
                 z.object({ tipo: z.literal("enlace"), url: z.string().url(), etiqueta: z.string() }),
                 z.object({ tipo: z.literal("demo") }),
                 z.object({ tipo: z.literal("intranet") }),
-                z.object({ tipo: z.literal("mixto"), etiqueta: z.string() }),
+                // mixto con url: la parte pública (la web) se puede abrir; el sistema no.
+                z.object({ tipo: z.literal("mixto"), etiqueta: z.string(), url: z.string().url().optional(), sitio: z.string().optional() }),
             ]),
             rol: z.string(),
             stack: z.array(z.string()).min(1),
             captura: image().optional(),
+            // Texto alternativo de la captura: qué se ve, no «captura de X».
+            capturaAlt: z.string().optional(),
+            // Segunda captura (otra sección) para «Lo que construimos»; sin ella se repite la portada.
+            detalle: image().optional(),
+            detalleAlt: z.string().optional(),
             ui: z
                 .object({
                     acento: z.string(),
@@ -52,7 +60,16 @@ const proyectos = defineCollection({
             // Párrafos con <strong> permitido; el contenido es nuestro, no del usuario.
             encargo: z.array(z.string()).min(1),
             modulos: z
-                .array(z.object({ titulo: z.string(), texto: z.string(), pantalla: z.number().optional() }))
+                .array(
+                    z.object({
+                        titulo: z.string(),
+                        texto: z.string(),
+                        pantalla: z.number().optional(),
+                        // Captura del módulo, de un entorno de demostración: nunca con datos reales.
+                        imagen: image().optional(),
+                        imagenAlt: z.string().optional(),
+                    }),
+                )
                 .min(1),
             declaracion: z.string(),
             arquitectura: z.object({ a: box, b: box, c: box, x: box, y: box }),

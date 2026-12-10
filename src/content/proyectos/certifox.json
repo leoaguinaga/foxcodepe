@@ -2,6 +2,7 @@
   "orden": 7,
   "nombre": "Certifox",
   "tipo": "producto",
+  "clase": "sistema",
   "que": "Emisión de certificados",
   "sector": "Certificación",
   "resumen": "Emisión, validación y trazabilidad de certificados con marca propia, alertas de vencimiento y verificación por QR.",

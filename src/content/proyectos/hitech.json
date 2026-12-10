@@ -2,6 +2,7 @@
   "orden": 4,
   "nombre": "Hi-Tech H&C",
   "tipo": "cliente",
+  "clase": "web",
   "que": "Web para empresa de HVAC",
   "sector": "Climatización (HVAC)",
   "resumen": "Sitio de una empresa de calefacción, ventilación y aire acondicionado en el Área de la Bahía, con cotizaciones y portafolio conectados a su panel.",

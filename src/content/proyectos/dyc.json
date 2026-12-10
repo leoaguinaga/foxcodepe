@@ -1,15 +1,16 @@
 {
   "orden": 1,
-  "nombre": "Díaz y Castillo",
+  "nombre": "DyC ERP",
   "tipo": "cliente",
-  "que": "ERP de obra",
+  "clase": "sistema",
+  "que": "ERP para constructora",
   "sector": "Construcción",
-  "resumen": "Sistema interno que lleva cada compra de obra del requerimiento a la orden de compra y al pago, con asistencia y planilla del personal.",
+  "resumen": "Sistema interno de Díaz y Castillo que lleva cada compra de obra del requerimiento a la orden de compra y al pago, con asistencia y planilla del personal.",
   "frase": "Del requerimiento en obra al pago al proveedor, en un solo sistema.",
   "acceso": {
     "tipo": "intranet"
   },
-  "captura": "../../assets/images/proyectos/dyc.webp",
+  "captura": "../../assets/images/proyectos/dyc-erp.webp",
   "rol": "Diseño de producto, frontend y backend",
   "stack": [
     "Next.js",
@@ -145,12 +146,16 @@
     {
       "titulo": "Requerimientos",
       "texto": "Se piden desde obra con ítems, archivos y PDF; se aprueban según el tipo y el rol de quien los crea.",
-      "pantalla": 0
+      "pantalla": 0,
+      "imagen": "../../assets/images/proyectos/modulos/dyc-solicitudes.webp",
+      "imagenAlt": "Tablero de solicitudes de obra ordenadas por etapa de aprobación"
     },
     {
       "titulo": "Cotizaciones",
       "texto": "Se invita a proveedores, se reciben precios y se adjudica ítem por ítem en una matriz comparativa.",
-      "pantalla": 1
+      "pantalla": 1,
+      "imagen": "../../assets/images/proyectos/modulos/dyc-cotizaciones.webp",
+      "imagenAlt": "Tablero de cotizaciones, de borrador a aprobada"
     },
     {
       "titulo": "Órdenes de compra",
@@ -160,12 +165,16 @@
     {
       "titulo": "Pagos",
       "texto": "Cada orden se divide en tramos; el sistema avisa a diario por correo lo vencido y lo que vence pronto.",
-      "pantalla": 3
+      "pantalla": 3,
+      "imagen": "../../assets/images/proyectos/modulos/dyc-pagos.webp",
+      "imagenAlt": "Pagos pendientes a proveedores agrupados por antigüedad"
     },
     {
       "titulo": "Asistencia y planilla",
       "texto": "Marcación por obra y turno, cierre del día y planilla calculada a partir de lo marcado.",
-      "pantalla": 4
+      "pantalla": 4,
+      "imagen": "../../assets/images/proyectos/modulos/dyc-trabajadores.webp",
+      "imagenAlt": "Directorio de trabajadores con su cargo y estado"
     },
     {
       "titulo": "Reportes",
@@ -196,5 +205,6 @@
       "PDF de requerimiento y OC"
     ]
   },
-  "hero": "en obra."
+  "hero": "en obra.",
+  "capturaAlt": "Tablero de solicitudes del ERP, con los requerimientos de obra ordenados por etapa de aprobación"
 }

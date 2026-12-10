@@ -19,7 +19,7 @@ const { example } = Astro.props;
                 <button type="button" class="pj-btn pj-btn-primary" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-us-modal" data-hs-overlay="#contact-us-modal">
                     Agenda una demo guiada<Icon name="right" />
                 </button>
-                <a class="pj-btn pj-btn-ghost" href={`/proyectos/${example.id}`}>Ver un caso de intranet</a>
+                <a class="pj-btn pj-btn-ghost" href={`/proyectos/${example.id}`}>Ver un caso de intranet<span class="sr-only">: {example.data.nombre}</span></a>
             </div>
         </div>
         {example.data.ui && (

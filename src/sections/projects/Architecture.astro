@@ -42,7 +42,7 @@ const label = `Arquitectura: ${arch.a[0]} se conecta con ${arch.b[0]}, que usa $
     .arch-box rect { fill: #18181a; stroke: rgb(255 255 241 / .18); stroke-width: 1.2; }
     .arch-box.hl rect { stroke: var(--color-primary); fill: color-mix(in srgb, var(--color-primary) 10%, #18181a); }
     .arch-box text { fill: var(--color-text); font-family: var(--font-body); font-size: 15px; font-weight: 600; }
-    .arch-box text.s { fill: rgb(255 255 241 / .45); font-size: 12.5px; font-weight: 450; }
+    .arch-box text.s { fill: rgb(255 255 241 / .58); font-size: 12.5px; font-weight: 450; }
     .arch-wire { fill: none; stroke: var(--color-primary); stroke-width: 1.6; }
     :global(.reveal-ready) .arch-wire { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
     :global(.reveal-ready) .arch.is-in .arch-wire { stroke-dashoffset: 0; }

@@ -2,6 +2,7 @@
   "orden": 8,
   "nombre": "Contralio",
   "tipo": "producto",
+  "clase": "sistema",
   "que": "CRM para contratistas",
   "sector": "Servicios técnicos",
   "resumen": "Del lead al cliente y del trabajo al siguiente mantenimiento: cada servicio registrado agenda solo el próximo contacto.",
@@ -26,15 +27,21 @@
   "modulos": [
     {
       "titulo": "Seguimientos automáticos",
-      "texto": "Registrar una instalación programa el recordatorio del próximo mantenimiento."
+      "texto": "Registrar una instalación programa el recordatorio del próximo mantenimiento.",
+      "imagen": "../../assets/images/proyectos/modulos/contralio-d-1.webp",
+      "imagenAlt": "Ficha de servicio con el próximo mantenimiento agendado"
     },
     {
       "titulo": "Costo por cliente",
-      "texto": "Gasto en anuncios comparado con trabajos cerrados, no con clics."
+      "texto": "Gasto en anuncios comparado con trabajos cerrados, no con clics.",
+      "imagen": "../../assets/images/proyectos/modulos/contralio-d-2.webp",
+      "imagenAlt": "Calculadora de ingresos por mantenimientos"
     },
     {
       "titulo": "Portafolio del cliente",
-      "texto": "Lo que suben al panel se publica en su propia web."
+      "texto": "Lo que suben al panel se publica en su propia web.",
+      "imagen": "../../assets/images/proyectos/modulos/contralio-d-3.webp",
+      "imagenAlt": "Fotos de trabajos publicadas en la web del cliente"
     }
   ],
   "declaracion": "Un trabajo se convierte en <strong>una relación recurrente</strong>.",
@@ -59,5 +66,6 @@
       "Anuncios",
       "Google Ads"
     ]
-  }
+  },
+  "capturaAlt": "Portada de Contralio con el panel de ventas y la app de campo en el celular"
 }

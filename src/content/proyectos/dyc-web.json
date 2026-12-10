@@ -1,0 +1,70 @@
+{
+  "orden": 4.5,
+  "nombre": "D&C Ingeniería",
+  "tipo": "cliente",
+  "clase": "web",
+  "que": "Web corporativa",
+  "sector": "Construcción",
+  "resumen": "Web de una constructora peruana con una página por línea de servicio, su proceso de obra explicado por etapas y cotización a un clic.",
+  "frase": "Una constructora que muestra todo lo que puede ejecutar y lleva directo a cotizar la obra.",
+  "acceso": {
+    "tipo": "enlace",
+    "url": "https://www.dycingenieriayproyectos.com",
+    "etiqueta": "dycingenieriayproyectos.com"
+  },
+  "captura": "../../assets/images/proyectos/dyc-web.webp",
+  "capturaAlt": "Portada de D&C Ingeniería y Proyectos: «Ejecutamos obras de infraestructura con precisión de ingeniería», con sus líneas de servicio en fotos",
+  "detalle": "../../assets/images/proyectos/dyc-web-proceso.webp",
+  "detalleAlt": "Sección de proceso: una línea de tiempo con diseño, ejecución y mantenimiento de obras, y los hitos de planos aprobados y entrega",
+  "rol": "Diseño y desarrollo web",
+  "stack": [
+    "Astro",
+    "Tailwind CSS",
+    "SEO"
+  ],
+  "encargo": [
+    "D&C Ingeniería y Proyectos ejecuta obras civiles, metalmecánicas, eléctricas y acondicionamiento de locales comerciales en todo el Perú. Sus clientes son empresas que necesitan saber, antes de llamar, si pueden con su obra.",
+    "Hicimos una web que <strong>presenta cada línea de servicio con su propia página</strong>, explica cómo trabajan de la idea a la operación y lleva a pedir cotización desde cualquier sección."
+  ],
+  "modulos": [
+    {
+      "titulo": "Líneas de servicio",
+      "texto": "Retail, industrial, obras civiles, metalmecánica, publicidad exterior y obras eléctricas, cada una con su página para búsquedas."
+    },
+    {
+      "titulo": "Proceso por etapas",
+      "texto": "Diseño, ejecución y mantenimiento en una línea de tiempo que se recorre al hacer scroll, con sus entregables."
+    },
+    {
+      "titulo": "Respaldo",
+      "texto": "Años en obra, cobertura nacional, homologación y las empresas que ya confían en ellos, visibles desde el inicio."
+    },
+    {
+      "titulo": "Cotización",
+      "texto": "Formulario de contacto y WhatsApp a un clic desde cada sección."
+    }
+  ],
+  "declaracion": "Una web que <strong>consigue las obras</strong> que después gestiona su ERP.",
+  "arquitectura": {
+    "a": [
+      "Sitio",
+      "Astro"
+    ],
+    "b": [
+      "Servicios",
+      "una página por línea"
+    ],
+    "c": [
+      "Hosting",
+      "estático"
+    ],
+    "x": [
+      "Cotización",
+      "formulario + WhatsApp"
+    ],
+    "y": [
+      "SEO",
+      "servicios y especialidades"
+    ]
+  }
+}

@@ -3,16 +3,20 @@ import { Image } from "astro:assets";
 import RedactedUI from "./RedactedUI.astro";
 import type { Project } from "@/core/ProjectsData";
 
-interface Props { project: Project; screen?: number; rows?: number; redacted?: boolean; eager?: boolean; sizes?: string }
-const { project, screen = 0, rows = 5, redacted = false, eager = false, sizes = "(min-width: 1152px) 1152px, 100vw" } = Astro.props;
-const { captura, ui, nombre } = project.data;
+// decorative: la imagen va dentro de un enlace o capa que ya nombra el proyecto, así que no se anuncia.
+// which: "detalle" muestra la segunda captura del proyecto (si la tiene) en vez de la portada.
+interface Props { project: Project; screen?: number; rows?: number; redacted?: boolean; eager?: boolean; sizes?: string; decorative?: boolean; which?: "captura" | "detalle" }
+const { project, screen = 0, rows = 5, redacted = false, eager = false, sizes = "(min-width: 1152px) 1152px, 100vw", decorative = false, which = "captura" } = Astro.props;
+const { captura, capturaAlt, detalle, detalleAlt, ui, nombre } = project.data;
+const src = which === "detalle" && detalle ? detalle : captura;
+const alt = decorative ? "" : src === detalle ? (detalleAlt ?? `Sección de ${nombre}`) : (capturaAlt ?? `Portada de ${nombre}`);
 ---
-{captura ? (
-    <Image src={captura} alt={`Captura de ${nombre}`} widths={[480, 960, 1440]} sizes={sizes} loading={eager ? "eager" : "lazy"} />
+{src ? (
+    <Image src={src} alt={alt} widths={[480, 960, 1440]} sizes={sizes} loading={eager ? "eager" : "lazy"} />
 ) : ui ? (
     <RedactedUI ui={ui} screen={screen} rows={rows} redacted={redacted} />
 ) : (
-    <div class="pv-empty"><span>{nombre}</span></div>
+    <div class="pv-empty" aria-hidden={decorative ? "true" : undefined}><span>{nombre}</span></div>
 )}
 
 <style is:global>

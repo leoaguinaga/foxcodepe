@@ -2,6 +2,7 @@
   "orden": 10,
   "nombre": "AYM Corporación",
   "tipo": "cliente",
+  "clase": "web",
   "que": "Web corporativa",
   "sector": "Maquinaria y agregados",
   "resumen": "Sitio para una empresa de transporte de agregados, construcción y alquiler de maquinaria pesada en Chiclayo.",

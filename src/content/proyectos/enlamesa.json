@@ -2,6 +2,7 @@
   "orden": 2,
   "nombre": "En La Mesa",
   "tipo": "producto",
+  "clase": "sistema",
   "que": "Carta digital para restaurantes",
   "sector": "Restaurantes",
   "resumen": "Cartas digitales con QR que el restaurante actualiza en segundos, con directorio público y suscripción mensual.",
@@ -71,5 +72,6 @@
       "Mercado Pago"
     ]
   },
-  "hero": "en restaurantes."
+  "hero": "en restaurantes.",
+  "capturaAlt": "Portada de En La Mesa con el buscador de restaurantes y una comanda para pagar en el local"
 }
