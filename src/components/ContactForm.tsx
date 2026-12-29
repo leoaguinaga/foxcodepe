@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState, type FormEventHandler } from "react";
 import { MEETING_SERVICES, type MeetingServiceId } from "@/core/meetingSlots";
+import { track } from "@/core/analytics";
 import { goToConfirmation, leadOrigin } from "@/core/leadTracking";
 
 type FieldName = "name" | "email" | "message";
@@ -94,6 +95,7 @@ export default function ContactForm() {
                     throw new Error(result?.error || "No se pudo enviar el mensaje.");
                 }
 
+                track("contacto_enviado", { tema: service ?? "sin elegir" });
                 leaving = goToConfirmation("/contacto/mensaje-enviado", { email: payload.email });
                 if (leaving) return;
 
@@ -123,9 +125,9 @@ export default function ContactForm() {
                                 </svg>
                             </div>
                             <div>
-                                <p className="text-lg font-semibold text-white">Recibido, {sentTo.name}</p>
+                                <p className="text-lg font-semibold ph-mask text-white">Recibido, {sentTo.name}</p>
                                 <p className="mt-1 text-sm text-neutral-300">
-                                    Te respondemos a <span className="font-medium text-white">{sentTo.email}</span> en menos de 24 horas hábiles.
+                                    Te respondemos a <span className="ph-mask font-medium text-white">{sentTo.email}</span> en menos de 24 horas hábiles.
                                 </p>
                             </div>
                         </div>
@@ -139,7 +141,9 @@ export default function ContactForm() {
                             className="space-y-3"
                             onSubmit={handleContactSubmit}
                             onFocusCapture={() => {
-                                startedAt.current ??= Date.now();
+                                if (startedAt.current) return;
+                                startedAt.current = Date.now();
+                                track("contacto_iniciado");
                             }}
                             noValidate
                         >

@@ -85,6 +85,11 @@ export default function Privacity() {
                     Nuestro sitio puede utilizar cookies para mejorar la experiencia de navegación.
                     Las cookies nos permiten recordar tus preferencias y analizar el tráfico del sitio.
                 </p>
+                <p className="text-neutral-300 text-sm">
+                    Para saber cómo se usa el sitio trabajamos con PostHog, que guarda los datos en Estados Unidos.
+                    Registra las páginas y secciones que ves, los clics y, en algunos casos, una grabación de la
+                    navegación. Las grabaciones ocultan lo que escribes en los formularios.
+                </p>
 
                 <ol className="list-decimal list-inside text-neutral-300 text-sm space-y-1">
                     <li>Cookies esenciales para el funcionamiento del sitio.</li>

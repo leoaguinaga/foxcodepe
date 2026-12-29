@@ -6,7 +6,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
 const related = solutions.filter((s) => s.href !== path);
 ---
 
-<section class="py-20 lg:py-28 max-xl:px-5">
+<section data-seccion="relacionados" class="py-20 lg:py-28 max-xl:px-5">
     <div class="w-full max-w-6xl mx-auto">
         <SectionTitle title="Sigue por aquí." />
         <ul class="mt-12 border-b border-white/10">

@@ -13,6 +13,7 @@ import {
     weekday,
     type MeetingServiceId,
 } from "@/core/meetingSlots";
+import { track } from "@/core/analytics";
 import { goToConfirmation, leadOrigin } from "@/core/leadTracking";
 
 type Step = 1 | 2 | 3;
@@ -278,6 +279,8 @@ export default function MeetingScheduler() {
                 throw new Error(result?.error || "No se pudo agendar la reunión.");
             }
 
+            track("reunion_agendada", { tema: service });
+
             const when = `${longDay(date)} a las ${time} (hora de Perú)`;
             leaving = goToConfirmation("/contacto/reunion-agendada", { when, email: fields.email.trim() });
             if (leaving) return;
@@ -326,12 +329,12 @@ export default function MeetingScheduler() {
                         <path pathLength={1} d="M5 12.5 10 17 19 7" />
                     </svg>
                 </div>
-                <h3 className="mt-6 font-display text-4xl leading-none text-white sm:text-5xl">
+                <h3 className="ph-mask mt-6 font-display text-4xl leading-none text-white sm:text-5xl">
                     Te esperamos, {booked.name}
                 </h3>
                 <p className="mt-4 text-neutral-300">
                     Reservamos tu horario. Te enviaremos la invitación con el enlace de Google Meet a{" "}
-                    <span className="font-semibold text-white">{booked.email}</span>.
+                    <span className="ph-mask font-semibold text-white">{booked.email}</span>.
                 </p>
                 <dl className="mt-6 divide-y divide-white/10 rounded-xl border border-white/10 bg-white/[0.03] text-sm">
                     <div className="flex justify-between gap-4 px-4 py-3">
@@ -568,7 +571,10 @@ export default function MeetingScheduler() {
                         <button
                             type="button"
                             disabled={!date || !time}
-                            onClick={() => goTo(2)}
+                            onClick={() => {
+                                track("agenda_hora_elegida");
+                                goTo(2);
+                            }}
                             className="meeting-press mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/40"
                         >
                             {date && time ? `Continuar con ${shortDay(date)} · ${time}` : "Elige un día y una hora"}
@@ -625,7 +631,10 @@ export default function MeetingScheduler() {
                             <button
                                 type="button"
                                 disabled={!service}
-                                onClick={() => goTo(3)}
+                                onClick={() => {
+                                    track("agenda_tema_elegido", { tema: service ?? "" });
+                                    goTo(3);
+                                }}
                                 className="meeting-press flex h-12 flex-1 items-center justify-center rounded-lg bg-primary text-sm font-medium text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/40"
                             >
                                 {service ? "Continuar" : "Elige un tema"}

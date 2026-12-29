@@ -11,7 +11,7 @@ const { lead, whatsapp } = Astro.props;
 const hasVisual = Astro.slots.has("visual");
 ---
 
-<section class="solution-hero relative overflow-hidden pt-24 pb-14 md:pt-32 md:pb-20 max-xl:px-5">
+<section data-seccion="inicio" class="solution-hero relative overflow-hidden pt-24 pb-14 md:pt-32 md:pb-20 max-xl:px-5">
     <div class:list={["relative w-full max-w-6xl mx-auto grid gap-14", hasVisual && "lg:grid-cols-[0.95fr_1.05fr] lg:items-center"]}>
         <div>
             <h1 class="font-display text-[clamp(3rem,6.4vw,5.75rem)] leading-[0.92] text-balance">
