@@ -3,6 +3,7 @@ import Logo from "@/assets/logos/logo-full-white.webp";
 import Instagram from "@/assets/icons/instagram.svg";
 import Tiktok from "@/assets/icons/tiktok.svg";
 import { siteSeo } from "@/core/SeoData";
+import CookieNotice from "@/components/CookieNotice.astro";
 import "@/styles/global.css";
 
 // Página "link in bio": va en la bio de Instagram/TikTok, así que no lleva
@@ -426,7 +427,8 @@ const canonicalUrl = new URL(
             </section>
 
             <footer class="pt-2 text-center text-xs text-white/40">
-                © {new Date().getFullYear()} FoxCode · Hecho en Perú
+                © {new Date().getFullYear()} FoxCode · Hecho en Perú ·
+                <button type="button" data-cookies-abrir class="underline-offset-4 hover:text-white hover:underline">Cookies</button>
             </footer>
         </main>
 
@@ -449,9 +451,6 @@ const canonicalUrl = new URL(
                 }
             }
         </style>
-        <script>
-            import { startAnalytics } from "@/core/analytics";
-            startAnalytics();
-        </script>
+        <CookieNotice />
     </body>
 </html>

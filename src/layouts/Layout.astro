@@ -3,6 +3,7 @@ import Navbar from "@/sections/shared/Navbar.astro";
 import Footer from "@/sections/shared/Footer.astro";
 import CTA from "@/sections/shared/CTA.astro";
 import LinksSidebar from "@/components/LinksSidebar.astro";
+import CookieNotice from "@/components/CookieNotice.astro";
 import { siteSeo, type SeoPage } from "@/core/SeoData";
 import "@/styles/global.css";
 
@@ -209,13 +210,10 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c
 			<LinksSidebar />
 		</div>
 
+		<CookieNotice />
+
 	</body>
 
-	<!-- Medición (core/analytics.ts) -->
-	<script>
-		import { startAnalytics } from "@/core/analytics";
-		startAnalytics();
-	</script>
 	<!-- Preline UI -->
 	<script>
 		import "preline/dist/index.js";
