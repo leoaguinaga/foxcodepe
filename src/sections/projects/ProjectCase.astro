@@ -114,9 +114,9 @@ const firstScreen = d.modulos.find((m) => typeof m.pantalla === "number")?.panta
                         </p>
                     </div>
                     <div class="pc-access-actions">
-                        <button type="button" class="pc-access-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-us-modal" data-hs-overlay="#contact-us-modal">
+                        <a href="/contacto" class="pc-access-btn">
                             Agendar demo guiada<Icon name="right" />
-                        </button>
+                        </a>
                         {site && (
                             <a class="pc-access-alt" href={site.url} target="_blank" rel="noopener">Visitar {site.etiqueta}<Icon name="ne" /><span class="sr-only"> (se abre en otra pestaña)</span></a>
                         )}

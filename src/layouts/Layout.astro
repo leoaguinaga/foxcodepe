@@ -2,7 +2,6 @@
 import Navbar from "@/sections/shared/Navbar.astro";
 import Footer from "@/sections/shared/Footer.astro";
 import CTA from "@/sections/shared/CTA.astro";
-import ContactUsModal from "@/components/ContactUsModal";
 import LinksSidebar from "@/components/LinksSidebar.astro";
 import { siteSeo, type SeoPage } from "@/core/SeoData";
 import "@/styles/global.css";
@@ -14,6 +13,8 @@ interface Props extends Partial<SeoPage> {
 	breadcrumbs?: { name: string; path: string }[];
 	/** Datos estructurados extra de la página (FAQPage, etc.). */
 	jsonLd?: Record<string, unknown>[];
+	/** Cierre «Compártenos tu idea»; se quita en las páginas de contacto. */
+	cta?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
 	imageAlt,
 	breadcrumbs = [],
 	jsonLd = [],
+	cta = true,
 } = Astro.props;
 
 const rawSiteUrl = import.meta.env.PUBLIC_SITE_URL || Astro.site?.toString() || "https://foxcodepe.com";
@@ -171,6 +173,20 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c
 		<script is:inline type="application/ld+json" set:html={structuredDataJson} />
 
 		<title>{pageTitle}</title>
+
+		<!-- Origen del contacto (core/leadTracking.ts): entrada y última página vista, solo en esta pestaña. -->
+		<script is:inline>
+			try {
+				const path = location.pathname.replace(/\/$/, "") || "/";
+				if (!sessionStorage.getItem("fox:entry")) {
+					const from = document.referrer ? new URL(document.referrer).hostname : "";
+					const utm = new URLSearchParams(location.search).get("utm_source");
+					const source = utm ? `utm ${utm.slice(0, 40)}` : from && from !== location.hostname ? from : "acceso directo";
+					sessionStorage.setItem("fox:entry", `${path} desde ${source}`);
+				}
+				if (!path.startsWith("/contacto")) sessionStorage.setItem("fox:last", path);
+			} catch {}
+		</script>
 	</head>
 	<body class="bg-background text-text scroll-smooth w-full">
 		<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:font-semibold focus:text-background">Saltar al contenido</a>
@@ -180,14 +196,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c
 		<main id="contenido" tabindex="-1" class="w-full focus:outline-none">
 			<slot />
 		</main>
-		<CTA />
+		{cta && <CTA />}
 		<Footer />
-
-		<div id="contact-us-modal" 
-			class="size-full hs-overlay hidden fixed top-0 start-0 z-80 overflow-x-hidden overflow-y-auto hs-overlay hs-overlay-backdrop-open:bg-black/50 hs-overlay hs-overlay-backdrop-open:backdrop-blur-2xl"
-			role="dialog" tabindex="-1" aria-labelledby="contact-us-modal-label">
-			<ContactUsModal client:only="react" />
-		</div>
 
 		<div 
 			id="hs-links-sidebar" 

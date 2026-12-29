@@ -34,19 +34,17 @@ import { models, modules } from "@/core/OfferData";
                             </li>
                         ))}
                     </ul>
-                    <button
-                        type="button"
+                    {m.id === "diagnostico" && (
+                        <a href="/servicios/diagnostico-tecnico" class="mt-6 w-fit text-primary underline underline-offset-4">Ver en qué consiste</a>
+                    )}
+                    <a href="/contacto"
                         class:list={[
-                            "mt-8 rounded-full px-5 py-3 font-medium transition active:scale-[0.97]",
+                            "mt-8 rounded-full text-center px-5 py-3 font-medium transition active:scale-[0.97]",
                             m.recommended ? "bg-primary text-white hover:bg-primary-dark" : "bg-white/5 text-white hover:bg-white/10",
                         ]}
-                        aria-haspopup="dialog"
-                        aria-expanded="false"
-                        aria-controls="contact-us-modal"
-                        data-hs-overlay="#contact-us-modal"
                     >
                         {m.id === "diagnostico" ? "Pedir diagnóstico" : m.id === "proyecto" ? "Cotizar proyecto" : "Consultar"}
-                    </button>
+                    </a>
                 </article>
             ))}
         </div>

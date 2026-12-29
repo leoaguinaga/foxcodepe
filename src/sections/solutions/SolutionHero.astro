@@ -19,16 +19,11 @@ const hasVisual = Astro.slots.has("visual");
             </h1>
             <p class="mt-7 max-w-[36rem] text-lg leading-relaxed text-neutral-300">{lead}</p>
             <div class="mt-9 flex flex-wrap gap-2.5">
-                <button
-                    type="button"
+                <a href="/contacto"
                     class="bg-primary text-white font-medium px-5 py-3 rounded-full hover:bg-primary-dark active:scale-[0.96] transition"
-                    aria-haspopup="dialog"
-                    aria-expanded="false"
-                    aria-controls="contact-us-modal"
-                    data-hs-overlay="#contact-us-modal"
                 >
                     Cuéntanos tu proyecto
-                </button>
+                </a>
                 <a
                     href={whatsappLink(whatsapp)}
                     target="_blank"

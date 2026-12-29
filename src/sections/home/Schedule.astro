@@ -1,15 +1,20 @@
 ---
 import MeetingScheduler from '@/components/MeetingScheduler';
+
+// page: es la portada de /contacto; ahí el título es el H1 y la agenda carga de inmediato.
+interface Props { page?: boolean }
+const { page = false } = Astro.props;
+const Heading = page ? 'h1' : 'h2';
 ---
 
 <!-- Start Schedule Section -->
-<section id="agenda" class="scroll-mt-28 py-20 lg:py-28 max-xl:px-5">
+<section id="agenda" class:list={["scroll-mt-28 max-xl:px-5", page ? "pt-20 pb-16 lg:pt-28 lg:pb-24" : "py-20 lg:py-28"]}>
   <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
     <!-- Title and Description -->
     <article class="space-y-7 w-full min-w-0 lg:sticky lg:top-32">
-      <h2 class="font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white text-balance">
+      <Heading class:list={["font-display text-white text-balance", page ? "text-[clamp(3rem,6.4vw,5.5rem)] leading-[0.92]" : "text-[clamp(2.25rem,5vw,4rem)] leading-[0.98]"]}>
         30 minutos para aterrizar tu idea.
-      </h2>
+      </Heading>
       <p class="max-w-3xl max-sm:text-sm text-neutral-300">
         Cuéntanos sobre tu idea o proyecto y te ayudamos a definir el alcance,
         costos y siguientes pasos para llevar tu software a producción.
@@ -38,19 +43,17 @@ import MeetingScheduler from '@/components/MeetingScheduler';
 
       <p class="text-sm text-neutral-400">
         ¿Prefieres escribirnos?
-        <button
-          type="button"
-          aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-us-modal" data-hs-overlay="#contact-us-modal"
+        <a href="/contacto#mensaje"
           class="font-medium text-white underline decoration-white/20 underline-offset-4 transition hover:decoration-primary"
         >
           Envíanos un mensaje
-        </button>
+        </a>
       </p>
     </article>
 
     <!-- Agenda: fecha y hora → servicio → datos -->
     <div class="w-full min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-8">
-      <MeetingScheduler client:visible />
+      {page ? <MeetingScheduler client:load /> : <MeetingScheduler client:visible />}
     </div>
   </div>
 </section>

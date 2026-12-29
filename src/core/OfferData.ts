@@ -6,6 +6,8 @@ export interface Layer {
     /** Nombre técnico corto, se muestra junto al nombre. */
     tag: string;
     summary: string;
+    /** Página propia de la capa, si tiene. */
+    href?: string;
     builds: string[];
     stack: string[];
     /** Ejemplo real tomado de un producto propio. */
@@ -15,6 +17,7 @@ export interface Layer {
 export const layers: Layer[] = [
     {
         id: "web",
+        href: "/servicios/desarrollo-web",
         name: "Web",
         tag: "frontend",
         summary: "Sistemas, paneles y plataformas que tu equipo usa todos los días.",
@@ -49,6 +52,7 @@ export const layers: Layer[] = [
     },
     {
         id: "mobile",
+        href: "/servicios/aplicaciones-moviles",
         name: "Mobile",
         tag: "mobile",
         summary: "Apps para iOS y Android que comparten backend con tu sistema web.",

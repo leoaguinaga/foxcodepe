@@ -1,0 +1,72 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SolutionHero from "@/sections/solutions/SolutionHero.astro";
+import SectionTitle from "@/sections/solutions/SectionTitle.astro";
+import DefinitionGrid from "@/sections/solutions/DefinitionGrid.astro";
+import RelatedSolutions from "@/sections/solutions/RelatedSolutions.astro";
+import Faq from "@/sections/services/Faq.astro";
+import { seoPages } from "@/core/SeoData";
+import { faqJsonLd, serviceJsonLd } from "@/core/SolutionsData";
+
+export const prerender = true;
+
+const seo = seoPages.diagnosis;
+
+const deliverables = [
+    ["Alcance por partes", "Qué entra en la primera versión, qué puede esperar y qué no hace falta construir."],
+    ["Arquitectura recomendada", "Qué tecnologías usar, con qué se conecta y dónde va a funcionar, explicado sin jerga."],
+    ["Estimación y cronograma", "El esfuerzo de cada parte y en qué orden conviene hacerla."],
+    ["Riesgos a la vista", "Lo que podría encarecer o retrasar el proyecto, antes de que ocurra."],
+];
+
+const situations = [
+    ["Tienes una idea, pero no sabes por dónde empezar.", "Ordenamos lo que quieres lograr y definimos una primera versión."],
+    ["Recibiste cotizaciones muy distintas.", "Con un alcance claro puedes pedir que todos coticen lo mismo."],
+    ["Ya tienes un sistema y da problemas.", "Vemos si conviene mejorarlo, conectarlo con otro o reemplazarlo."],
+    ["Varias áreas piden cosas diferentes.", "Ponemos las necesidades en un solo mapa y acordamos prioridades."],
+];
+
+const faqs = [
+    { q: "¿Es lo mismo que la primera reunión?", a: "No. La primera reunión dura 30 minutos y sirve para conocer tu caso. El diagnóstico es un trabajo más profundo, con entregables que puedes usar para decidir." },
+    { q: "¿Siempre hace falta un diagnóstico?", a: "No. Si ya tienes claro qué necesitas, podemos pasar directo a cotizar el proyecto." },
+    { q: "¿Me obliga a hacer el proyecto con ustedes?", a: "No. Los entregables son tuyos y puedes llevarlos a tu equipo o a otro proveedor. Si continúas con nosotros, lo que pagaste por el diagnóstico se descuenta del proyecto." },
+    { q: "¿Qué debo preparar?", a: "Los formatos, Excel o sistemas que usas hoy, y que participe alguien que conozca el trabajo del día a día." },
+];
+---
+
+<Layout
+    {...seo}
+    breadcrumbs={[{ name: "Desarrollo", path: "/servicios" }, { name: "Diagnóstico técnico", path: seo.path }]}
+    jsonLd={[serviceJsonLd("Diagnóstico técnico de software", seo.description, { "@type": "Country", name: "Perú" }, "Consultoría de software"), faqJsonLd(faqs)]}
+>
+    <SolutionHero
+        lead="Antes de invertir en un sistema, ten claro qué construir, en qué orden y con qué riesgos. Revisamos cómo trabajas y te entregamos un plan que puedes usar."
+        whatsapp="Hola FoxCode, quiero conversar sobre un diagnóstico técnico para mi empresa."
+    >
+        Diagnóstico técnico <span class="text-primary">antes de programar.</span>
+    </SolutionHero>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Lo que recibes." />
+            <DefinitionGrid items={deliverables} />
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Cuándo sirve." text="Si ya sabes qué necesitas, puedes saltarte este paso y pedir una cotización." />
+            <ul class="mt-12 border-b border-white/10">
+                {situations.map(([when, what]) => (
+                    <li class="grid gap-x-10 gap-y-2 border-t border-white/10 py-6 md:grid-cols-2">
+                        <span class="text-lg text-white">{when}</span>
+                        <span class="text-neutral-300">{what}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <Faq items={faqs} />
+    <RelatedSolutions />
+</Layout>

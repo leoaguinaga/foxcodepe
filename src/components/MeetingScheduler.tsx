@@ -13,6 +13,7 @@ import {
     weekday,
     type MeetingServiceId,
 } from "@/core/meetingSlots";
+import { goToConfirmation, leadOrigin } from "@/core/leadTracking";
 
 type Step = 1 | 2 | 3;
 type Direction = "forward" | "back";
@@ -235,6 +236,8 @@ export default function MeetingScheduler() {
         }
 
         setSubmitting(true);
+        // Al salir hacia la confirmación el botón sigue ocupado: evita un doble envío.
+        let leaving = false;
         setError("");
 
         try {
@@ -251,7 +254,7 @@ export default function MeetingScheduler() {
                     date,
                     time,
                     elapsedMs: Date.now() - startedAt.current,
-                    metadata: { pagePath: window.location.pathname, userAgent: navigator.userAgent },
+                    metadata: { pagePath: leadOrigin(), userAgent: navigator.userAgent },
                 }),
             });
             const result = await response.json().catch(() => null);
@@ -275,6 +278,10 @@ export default function MeetingScheduler() {
                 throw new Error(result?.error || "No se pudo agendar la reunión.");
             }
 
+            const when = `${longDay(date)} a las ${time} (hora de Perú)`;
+            leaving = goToConfirmation("/contacto/reunion-agendada", { when, email: fields.email.trim() });
+            if (leaving) return;
+
             setBooked({ date, time, email: fields.email.trim(), name: fields.name.trim().split(/\s+/)[0] });
         } catch (caught) {
             setError(
@@ -283,7 +290,7 @@ export default function MeetingScheduler() {
                     : "No se pudo agendar la reunión. Vuelve a intentarlo.",
             );
         } finally {
-            setSubmitting(false);
+            if (!leaving) setSubmitting(false);
         }
     };
 

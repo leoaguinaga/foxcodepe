@@ -1,0 +1,12 @@
+---
+interface Props { items: string[][] }
+---
+
+<dl class="mt-14 grid gap-x-12 border-b border-white/10 md:grid-cols-2">
+    {Astro.props.items.map(([title, text]) => (
+        <div class="border-t border-white/10 py-6">
+            <dt class="font-display text-[1.6rem] leading-none">{title}</dt>
+            <dd class="mt-2 max-w-[48ch] text-neutral-300">{text}</dd>
+        </div>
+    ))}
+</dl>

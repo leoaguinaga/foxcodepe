@@ -70,6 +70,30 @@ export const seoPages = {
             "consultoria de software",
         ],
     },
+    contact: {
+        title: "Contacto: agenda una reunión gratuita",
+        description:
+            "Agenda 30 minutos con FoxCode por Google Meet o escríbenos. Cuéntanos qué quieres resolver y te ayudamos a definir los siguientes pasos.",
+        path: "/contacto",
+    },
+    web: {
+        title: "Desarrollo web para empresas en Perú",
+        description:
+            "Webs corporativas y landing pages para empresas en Perú: rápidas, preparadas para Google y con un camino claro para que te contacten. Pide tu cotización.",
+        path: "/servicios/desarrollo-web",
+    },
+    mobile: {
+        title: "Desarrollo de aplicaciones móviles en Perú",
+        description:
+            "Apps para iOS y Android conectadas al sistema de tu empresa. Te ayudamos a decidir si necesitas una app o si basta una web en el celular.",
+        path: "/servicios/aplicaciones-moviles",
+    },
+    diagnosis: {
+        title: "Diagnóstico técnico para tu proyecto de software",
+        description:
+            "Define qué construir antes de invertir en un sistema: alcance, arquitectura, estimación, cronograma y riesgos en un plan que puedes usar.",
+        path: "/servicios/diagnostico-tecnico",
+    },
     customSoftware: {
         title: "Software a medida para empresas en Perú",
         description:
