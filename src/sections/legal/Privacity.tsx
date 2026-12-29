@@ -86,15 +86,22 @@ export default function Privacity() {
                     Las cookies nos permiten recordar tus preferencias y analizar el tráfico del sitio.
                 </p>
                 <p className="text-neutral-300 text-sm">
-                    Para saber cómo se usa el sitio trabajamos con PostHog, que guarda los datos en Estados Unidos.
-                    Registra las páginas y secciones que ves, los clics y, en algunos casos, una grabación de la
-                    navegación. Las grabaciones ocultan lo que escribes en los formularios.
+                    Si aceptas las cookies de análisis, usamos PostHog para saber cómo se usa el sitio y mejorarlo.
+                    Registra las páginas y secciones que ves, los clics y una grabación de la navegación, que oculta
+                    lo que escribes en los formularios. PostHog guarda estos datos en Estados Unidos.
+                </p>
+                <p className="text-neutral-300 text-sm">
+                    Si las rechazas, PostHog no se carga y el sitio funciona igual. Puedes cambiar tu decisión cuando
+                    quieras en «Cookies», al final de la página. Te volvemos a preguntar a los 12 meses.
+                </p>
+                <p className="text-neutral-300 text-sm">
+                    Aparte, contamos visitas con Vercel Web Analytics, que no usa cookies. Si nos escribes o agendas
+                    una reunión, también recibimos la página desde la que lo hiciste y cómo llegaste al sitio.
                 </p>
 
                 <ol className="list-decimal list-inside text-neutral-300 text-sm space-y-1">
                     <li>Cookies esenciales para el funcionamiento del sitio.</li>
-                    <li>Cookies de análisis para mejorar el rendimiento.</li>
-                    <li>Cookies opcionales para personalización.</li>
+                    <li>Cookies de análisis, solo si las aceptas.</li>
                 </ol>
             </section>
 
