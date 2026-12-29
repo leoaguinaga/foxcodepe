@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import SolutionHero from "@/sections/solutions/SolutionHero.astro";
+import SectionTitle from "@/sections/solutions/SectionTitle.astro";
+import RelatedSolutions from "@/sections/solutions/RelatedSolutions.astro";
+import Faq from "@/sections/services/Faq.astro";
+import { seoPages } from "@/core/SeoData";
+import { faqJsonLd, serviceJsonLd } from "@/core/SolutionsData";
+
+export const prerender = true;
+
+const seo = seoPages.construction;
+const dyc = (await getEntry("proyectos", "dyc"))!;
+const image = (title: string) => dyc.data.modulos.find((m) => m.titulo === title);
+
+const flow = [
+    { title: "La obra pide, logística compara", text: "El supervisor registra el requerimiento y quien aprueba ve solo lo que le toca. Después se piden precios a los proveedores y se adjudica ítem por ítem. La orden de compra sale de ahí, con su PDF listo para enviar.", module: image("Cotizaciones") },
+    { title: "Tesorería paga a tiempo", text: "Cada orden se divide en tramos. El sistema muestra qué se debe, a quién y desde cuándo, y avisa por correo lo que está por vencer.", module: image("Pagos") },
+    { title: "El personal queda registrado", text: "La asistencia se marca por obra y turno. La planilla se calcula a partir de lo marcado, sin volver a escribirla.", module: image("Asistencia y planilla") },
+];
+
+const adapts = [
+    ["Aprobaciones", "Quién aprueba, en qué orden y según qué tipo de compra."],
+    ["Roles", "Qué ve y qué puede hacer obra, logística, ingeniería, gerencia y tesorería."],
+    ["Documentos", "Tus formatos de requerimiento, orden de compra y reportes."],
+    ["Obras y partidas", "La forma en que agrupas gastos para comparar una obra con otra."],
+];
+
+const faqs = [
+    { q: "¿Es un programa que se instala o se hace para mi empresa?", a: "Se hace para tu empresa. Partimos de lo aprendido construyendo un ERP de obra, pero las aprobaciones, los roles y los formatos se definen según cómo trabajas tú." },
+    { q: "¿Tengo que implementar todo de una vez?", a: "No. Se puede empezar por compras, que suele tocar a más áreas, y sumar pagos, asistencia o planilla después." },
+    { q: "¿Se puede usar desde la obra?", a: "Sí. Funciona en el navegador del celular o la computadora. Si en tu obra no hay señal, lo evaluamos desde el inicio, porque trabajar sin conexión cambia el alcance." },
+    { q: "¿Qué pasa con la información que tengo en Excel?", a: "Revisamos los archivos y definimos qué conviene pasar al sistema: proveedores, trabajadores, obras activas o saldos pendientes." },
+    { q: "¿Puedo ver cómo funciona?", a: "Sí. En una reunión te mostramos el recorrido con datos de demostración, desde el requerimiento hasta el pago." },
+    { q: "¿Cuánto cuesta?", a: "Depende de los módulos, los roles y las integraciones que necesites. Lo cotizamos después de entender tu proceso." },
+];
+---
+
+<Layout
+    {...seo}
+    breadcrumbs={[{ name: "Software a medida", path: "/software-a-medida" }, { name: "Constructoras", path: seo.path }]}
+    jsonLd={[serviceJsonLd("Software a medida para constructoras", seo.description, { "@type": "Country", name: "Perú" }), faqJsonLd(faqs)]}
+>
+    <SolutionHero
+        lead="Un sistema hecho para tu constructora: requerimientos, cotizaciones, órdenes de compra, pagos, asistencia y planilla, con cada área viendo solo lo que le toca."
+        whatsapp="Hola FoxCode, tengo una constructora y quiero conversar sobre un sistema para controlar mis obras."
+    >
+        Software para constructoras, <span class="text-primary">de la obra al pago.</span>
+        <Image
+            slot="visual"
+            src={dyc.data.captura!}
+            alt={dyc.data.capturaAlt ?? ""}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 580px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[16/9] w-full object-cover object-top rounded-[14px] border border-white/15"
+        />
+    </SolutionHero>
+
+    <section class="py-20 lg:py-28 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="El recorrido de una compra, sin perseguir a nadie." text="Así funciona el ERP que construimos para Díaz y Castillo. Las pantallas usan datos de demostración." />
+            <div class="mt-16 space-y-20 lg:space-y-28">
+                {flow.map((step, i) => (
+                    <article class:list={["grid gap-8 lg:items-center lg:gap-14", i % 2 === 1 ? "lg:grid-cols-[1.3fr_0.7fr]" : "lg:grid-cols-[0.7fr_1.3fr]"]}>
+                        <div class:list={[i % 2 === 1 && "lg:order-2"]}>
+                            <h3 class="font-display text-[clamp(1.9rem,3vw,2.6rem)] leading-none text-balance">{step.title}</h3>
+                            <p class="mt-4 leading-relaxed text-neutral-300">{step.text}</p>
+                        </div>
+                        {step.module?.imagen && (
+                            <Image src={step.module.imagen} alt={step.module.imagenAlt ?? ""} widths={[480, 800, 1200]} sizes="(min-width: 1152px) 710px, 100vw" loading="lazy" class="w-full rounded-[14px] border border-white/15" />
+                        )}
+                    </article>
+                ))}
+            </div>
+            <a href="/proyectos/dyc" class="mt-14 inline-block text-primary underline underline-offset-4">Ver el caso completo de DyC ERP</a>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Lo que cambia en tu empresa, cambia en el sistema." />
+            <dl class="mt-14 grid gap-x-12 border-b border-white/10 md:grid-cols-2">
+                {adapts.map(([title, text]) => (
+                    <div class="border-t border-white/10 py-6">
+                        <dt class="font-display text-[1.6rem] leading-none">{title}</dt>
+                        <dd class="mt-2 max-w-[48ch] text-neutral-300">{text}</dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+    </section>
+
+    <Faq items={faqs} />
+    <RelatedSolutions />
+</Layout>

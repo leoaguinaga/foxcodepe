@@ -1,0 +1,9 @@
+---
+interface Props { title: string; text?: string }
+const { title, text } = Astro.props;
+---
+
+<div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+    <h2 class="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] text-balance">{title}</h2>
+    {text && <p class="max-w-md text-neutral-300">{text}</p>}
+</div>

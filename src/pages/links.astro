@@ -21,8 +21,8 @@ const products = [
         name: "FoxRooms",
         description:
             "Gestión hotelera: reservas, check-in, caja y canales OTA en un solo panel.",
-        href: "https://rooms.foxcodepe.com",
-        domain: "rooms.foxcodepe.com",
+        href: "https://www.foxrooms.app",
+        domain: "foxrooms.app",
         icon: "/links/foxrooms.png",
     },
     {
@@ -83,7 +83,7 @@ const description =
     "WhatsApp, redes y productos de FoxCode: FoxRooms y En La Mesa.";
 const canonicalUrl = new URL(
     "/links",
-    Astro.site ?? "https://foxcode.pe",
+    Astro.site ?? "https://foxcodepe.com",
 ).toString();
 ---
 
@@ -117,12 +117,6 @@ const canonicalUrl = new URL(
             content={new URL("/og.png", canonicalUrl).toString()}
         />
         <meta property="og:locale" content={siteSeo.locale} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
-            rel="stylesheet"
-        />
         <title>{title}</title>
     </head>
 

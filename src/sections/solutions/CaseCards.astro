@@ -1,0 +1,31 @@
+---
+// Sistemas reales de /proyectos, en el orden pedido.
+import { Image } from "astro:assets";
+import { getProjects, kindLabel } from "@/core/ProjectsData";
+
+interface Props { ids: string[] }
+const all = await getProjects();
+const cases = Astro.props.ids.flatMap((id) => all.filter((p) => p.id === id));
+---
+
+<div class="mt-14 grid gap-x-7 gap-y-12 md:grid-cols-2">
+    {cases.map((p) => (
+        <a href={`/proyectos/${p.id}`} class="group block">
+            {p.data.captura && (
+                <div class="overflow-hidden rounded-[20px] border border-white/10">
+                    <Image
+                        src={p.data.captura}
+                        alt=""
+                        widths={[480, 800, 1200]}
+                        sizes="(min-width: 1152px) 562px, (min-width: 768px) 50vw, 100vw"
+                        loading="lazy"
+                        class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+                    />
+                </div>
+            )}
+            <h3 class="mt-5 font-display text-[1.75rem] leading-none">{p.data.nombre}: {p.data.que}</h3>
+            <p class="mt-2 max-w-[52ch] text-neutral-300">{p.data.resumen}</p>
+            <p class="mt-2 text-sm text-neutral-400">{kindLabel(p)}</p>
+        </a>
+    ))}
+</div>

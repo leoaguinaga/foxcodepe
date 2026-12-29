@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Fuentes servidas desde el propio sitio (antes Google Fonts): si la red falla, no cae a Arial. */
+@import "@fontsource/bebas-neue";
+@import "@fontsource-variable/raleway/wght.css";
+@import "@fontsource-variable/raleway/wght-italic.css";
+
 @import "preline/variants.css";
 @source "../../node_modules/preline/dist/*.js";
 
@@ -50,7 +55,7 @@ textarea:-webkit-autofill {
   --color-text: #fffff1;
 
   --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
-  --font-body: "Raleway", system-ui, sans-serif;
+  --font-body: "Raleway Variable", "Raleway", system-ui, sans-serif;
   --font-sans: var(--font-body);
 }
 

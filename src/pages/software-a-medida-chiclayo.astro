@@ -1,0 +1,68 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SolutionHero from "@/sections/solutions/SolutionHero.astro";
+import SectionTitle from "@/sections/solutions/SectionTitle.astro";
+import CaseCards from "@/sections/solutions/CaseCards.astro";
+import RelatedSolutions from "@/sections/solutions/RelatedSolutions.astro";
+import Faq from "@/sections/services/Faq.astro";
+import { seoPages } from "@/core/SeoData";
+import { faqJsonLd, serviceJsonLd } from "@/core/SolutionsData";
+
+export const prerender = true;
+
+const seo = seoPages.chiclayo;
+
+const examples = [
+    ["Distribuidoras y mayoristas", "Pedidos de los vendedores en ruta, stock por almacén y cuentas por cobrar."],
+    ["Agro y transporte", "Viajes, cargas, combustible y liquidaciones por unidad o por campaña."],
+    ["Clínicas y consultorios", "Citas, historial del paciente, recordatorios y caja."],
+    ["Colegios y academias", "Matrículas, pensiones, asistencia y avisos a los padres."],
+    ["Talleres y servicios técnicos", "Órdenes de trabajo, repuestos y próximo mantenimiento."],
+    ["Hoteles y restaurantes", "Reservas, caja, pedidos y carta digital."],
+];
+
+const faqs = [
+    { q: "¿Trabajan solo con empresas de Chiclayo?", a: "No. Trabajamos con empresas de todo el Perú y también hicimos un proyecto para una empresa de California. Las reuniones y los avances se pueden llevar por videollamada." },
+    { q: "¿Mi empresa es muy pequeña para un sistema propio?", a: "El tamaño importa menos que el problema. Si algo te quita horas todas las semanas o te hace perder ventas, vale la pena conversarlo. Si un programa ya hecho te alcanza, te lo diremos." },
+    { q: "¿Cómo es la primera reunión?", a: "Dura 30 minutos. Nos cuentas cómo trabajas y qué quieres mejorar. No necesitas llevar nada técnico." },
+    { q: "¿Qué pasa si después quiero trabajar con otro equipo?", a: "Puedes hacerlo. El código, el dominio y las cuentas quedan a nombre de tu empresa desde el inicio." },
+    { q: "¿Cuánto cuesta?", a: "Cada proyecto se cotiza según lo que necesita. Con una conversación podemos definir el alcance y preparar la propuesta." },
+];
+---
+
+<Layout
+    {...seo}
+    breadcrumbs={[{ name: "Software a medida", path: "/software-a-medida" }, { name: "Chiclayo", path: seo.path }]}
+    jsonLd={[serviceJsonLd("Desarrollo de software a medida en Chiclayo", seo.description, { "@type": "City", name: "Chiclayo" }), faqJsonLd(faqs)]}
+>
+    <SolutionHero
+        lead="Somos un equipo de desarrollo de Chiclayo. Creamos sistemas para empresas de Lambayeque que ya no quieren depender del cuaderno, el Excel y el grupo de WhatsApp."
+        whatsapp="Hola FoxCode, soy de Chiclayo y quiero conversar sobre un sistema para mi empresa."
+    >
+        Software a medida <span class="text-primary">en Chiclayo.</span>
+    </SolutionHero>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Lo que un sistema puede ordenar." text="Ejemplos por rubro. Si el tuyo no aparece, lo importante es el proceso, no la etiqueta." />
+            <dl class="mt-14 grid gap-x-12 border-b border-white/10 md:grid-cols-2">
+                {examples.map(([title, text]) => (
+                    <div class="border-t border-white/10 py-6">
+                        <dt class="font-display text-[1.6rem] leading-none">{title}</dt>
+                        <dd class="mt-2 max-w-[48ch] text-neutral-300">{text}</dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Hecho desde Chiclayo." text="Sistemas y webs creados por nuestro equipo, algunos para empresas de la misma ciudad." />
+            <CaseCards ids={["dyc", "foxrooms", "velas", "aym"]} />
+        </div>
+    </section>
+
+    <Faq items={faqs} />
+    <RelatedSolutions />
+</Layout>

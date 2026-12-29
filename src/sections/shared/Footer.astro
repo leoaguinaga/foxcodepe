@@ -3,6 +3,7 @@ import Logo from "@/assets/logos/logo-stacked.png";
 import Instagram from "@/assets/icons/instagram.svg";
 import Tiktok from "@/assets/icons/tiktok.svg";
 import { getProjects } from "@/core/ProjectsData";
+import { solutions } from "@/core/SolutionsData";
 
 // Productos propios: salen de la colección de /proyectos.
 const products = (await getProjects()).filter(
@@ -15,10 +16,10 @@ const products = (await getProjects()).filter(
     <footer class="w-full max-w-6xl mx-auto">
         <!-- Links and social media -->
         <div
-            class="grid sm:grid-cols-3 md:grid-cols-4 gap-y-10 gap-x-5 md:gap-x-10"
+            class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-10 gap-x-5 md:gap-x-10"
         >
             <article
-                class="text-sm flex flex-col gap-y-3 sm:col-span-3 md:col-span-1 mx-auto md:mx-0"
+                class="text-sm flex flex-col gap-y-3 sm:col-span-2 md:col-span-3 lg:col-span-1 mx-auto md:mx-0"
             >
                 <img
                     src={Logo.src}
@@ -88,6 +89,22 @@ const products = (await getProjects()).filter(
                     class="text-white/60 hover:text-white hover:underline w-fit"
                     >Nosotros</a
                 >
+            </article>
+
+            <article class="text-sm flex flex-col max-sm:items-center gap-y-3">
+                <h3 class="font-semibold uppercase tracking-widest mb-3">
+                    Soluciones
+                </h3>
+                {
+                    solutions.map((s) => (
+                        <a
+                            href={s.href}
+                            class="text-white/60 hover:text-white hover:underline w-fit"
+                        >
+                            {s.label}
+                        </a>
+                    ))
+                }
             </article>
 
             <article class="text-sm flex flex-col max-sm:items-center gap-y-3">

@@ -59,17 +59,40 @@ export const seoPages = {
         ],
     },
     services: {
-        title: "Servicios de desarrollo de software, UX/UI y consultoría",
+        title: "Desarrollo web, backend y apps móviles",
         description:
-            "Conoce los servicios de FoxCode: desarrollo de software, desarrollo móvil, diseño UX/UI, branding y consultoría para productos digitales.",
+            "Conoce los servicios de FoxCode: desarrollo web, backend, integraciones y apps móviles, con diseño de interfaz, pruebas y despliegue incluidos.",
         path: "/servicios",
         keywords: [
             "servicios de software",
             "desarrollo de apps",
             "diseno UX UI",
-            "branding digital",
             "consultoria de software",
         ],
+    },
+    customSoftware: {
+        title: "Software a medida para empresas en Perú",
+        description:
+            "Desarrollamos software a medida para tu empresa: ventas, compras, reservas, personal, cobros y reportes. Cuéntanos cómo trabajas y te preparamos una propuesta.",
+        path: "/software-a-medida",
+    },
+    construction: {
+        title: "Software para constructoras: compras, pagos y planilla",
+        description:
+            "Sistema a medida para constructoras en Perú: requerimientos de obra, cotizaciones, órdenes de compra, pagos, asistencia y planilla. Conoce un caso real.",
+        path: "/software-para-constructoras",
+    },
+    cost: {
+        title: "¿Cuánto cuesta un software a medida en Perú?",
+        description:
+            "Qué hace subir o bajar el costo de un software a medida, cómo empezar con un presupuesto limitado y qué debe incluir una buena cotización.",
+        path: "/cuanto-cuesta-un-software-a-medida",
+    },
+    chiclayo: {
+        title: "Software a medida en Chiclayo",
+        description:
+            "Equipo de desarrollo de software en Chiclayo. Creamos sistemas a medida para empresas de Lambayeque y todo el Perú. Agenda una reunión de 30 minutos.",
+        path: "/software-a-medida-chiclayo",
     },
     projects: {
         title: "Proyectos: software real para clientes y productos propios",

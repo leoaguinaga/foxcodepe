@@ -1,0 +1,57 @@
+---
+// Portada de las páginas de software a medida. El titular va en el slot
+// por defecto; la imagen o figura, en el slot "visual".
+import { whatsappLink } from "@/core/SolutionsData";
+
+interface Props {
+    lead: string;
+    whatsapp: string;
+}
+const { lead, whatsapp } = Astro.props;
+const hasVisual = Astro.slots.has("visual");
+---
+
+<section class="solution-hero relative overflow-hidden pt-24 pb-14 md:pt-32 md:pb-20 max-xl:px-5">
+    <div class:list={["relative w-full max-w-6xl mx-auto grid gap-14", hasVisual && "lg:grid-cols-[0.95fr_1.05fr] lg:items-center"]}>
+        <div>
+            <h1 class="font-display text-[clamp(3rem,6.4vw,5.75rem)] leading-[0.92] text-balance">
+                <slot />
+            </h1>
+            <p class="mt-7 max-w-[36rem] text-lg leading-relaxed text-neutral-300">{lead}</p>
+            <div class="mt-9 flex flex-wrap gap-2.5">
+                <button
+                    type="button"
+                    class="bg-primary text-white font-medium px-5 py-3 rounded-full hover:bg-primary-dark active:scale-[0.96] transition"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    aria-controls="contact-us-modal"
+                    data-hs-overlay="#contact-us-modal"
+                >
+                    Cuéntanos tu proyecto
+                </button>
+                <a
+                    href={whatsappLink(whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center bg-white/5 text-white font-medium px-5 py-3 rounded-full hover:bg-white/10 active:scale-[0.96] transition"
+                >
+                    Escribir por WhatsApp
+                </a>
+            </div>
+        </div>
+        {hasVisual && <div class="min-w-0"><slot name="visual" /></div>}
+    </div>
+</section>
+
+<style>
+    .solution-hero::before {
+        content: "";
+        position: absolute;
+        right: -10%;
+        top: 0;
+        width: 60%;
+        height: 100%;
+        background: radial-gradient(closest-side, rgb(238 77 49 / 0.16), transparent);
+        pointer-events: none;
+    }
+</style>

@@ -2,10 +2,11 @@
 // Una sola oferta: las tres capas que construye el mismo equipo, y el
 // diagnóstico como puerta de entrada.
 const services = [
+    { href: "/software-a-medida", title: "Software a medida", text: "El sistema que tu empresa necesita, del rubro que sea." },
     { href: "/servicios#web", title: "Desarrollo web", text: "Sistemas, paneles y plataformas SaaS a la medida de tu operación." },
     { href: "/servicios#backend", title: "Backend y APIs", text: "Datos, integraciones con SUNAT y pagos, e infraestructura que escala." },
     { href: "/servicios#mobile", title: "Desarrollo móvil", text: "Apps para iOS y Android conectadas a tu mismo backend." },
-    { title: "Diagnóstico técnico", text: "Alcance, arquitectura y cronograma antes de escribir código.", price: "S/850" },
+    { title: "Diagnóstico técnico", text: "Alcance, arquitectura y cronograma antes de escribir código." },
 ];
 ---
 
@@ -44,7 +45,6 @@ const services = [
                                 <span class="title font-display">{s.title}</span>
                                 <span class="text">
                                     {s.text}
-                                    {s.price && <b class="price">{s.price}</b>}
                                 </span>
                                 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                             </button>
@@ -114,15 +114,6 @@ const services = [
         transition: color 0.2s;
     }
 
-    .price {
-        display: block;
-        margin-top: 0.35rem;
-        font-weight: 600;
-        font-size: 1rem;
-        color: var(--color-text);
-        font-variant-numeric: tabular-nums;
-    }
-
     .arrow {
         width: 1.6rem;
         height: 1.6rem;
@@ -163,21 +154,6 @@ const services = [
 
         .text {
             display: none;
-        }
-
-        /* En móvil solo queda visible el precio del diagnóstico. */
-        .service:has(.price) {
-            grid-template-columns: 1fr auto auto;
-        }
-
-        .text:has(.price) {
-            display: block;
-            max-width: none;
-            font-size: 0;
-        }
-
-        .text .price {
-            margin-top: 0;
         }
     }
 

@@ -1,6 +1,6 @@
 {
   "orden": 3,
-  "nombre": "Hospedia",
+  "nombre": "FoxRooms",
   "tipo": "producto",
   "clase": "sistema",
   "que": "Sistema para hoteles",
@@ -9,10 +9,10 @@
   "frase": "Reservas, estadías, caja y limpieza de un hotel en un mismo tablero.",
   "acceso": {
     "tipo": "enlace",
-    "url": "https://rooms.foxcodepe.com",
-    "etiqueta": "rooms.foxcodepe.com"
+    "url": "https://www.foxrooms.app",
+    "etiqueta": "foxrooms.app"
   },
-  "captura": "../../assets/images/proyectos/hospedia.webp",
+  "captura": "../../assets/images/proyectos/foxrooms.webp",
   "rol": "Producto, diseño, frontend y backend",
   "stack": [
     "Next.js",
@@ -23,7 +23,7 @@
   ],
   "encargo": [
     "Los hoteles pequeños manejan reservas en cuadernos, Excel y varias plataformas de venta a la vez, y la caja no cuadra con lo que pasó en recepción.",
-    "Hospedia junta <strong>reservas, estadías, cobros y limpieza</strong> con un panel distinto para cada rol."
+    "FoxRooms junta <strong>reservas, estadías, cobros y limpieza</strong> con un panel distinto para cada rol."
   ],
   "modulos": [
     {
@@ -67,5 +67,5 @@
     ]
   },
   "hero": "en hoteles.",
-  "capturaAlt": "Portada de Hospedia con su calendario de reservas por habitación y día"
+  "capturaAlt": "Portada de FoxRooms con su calendario de reservas por habitación y día"
 }

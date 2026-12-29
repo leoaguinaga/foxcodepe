@@ -1,5 +1,8 @@
 ---
 import { faqs } from "@/core/OfferData";
+
+interface Props { items?: { q: string; a: string }[] }
+const { items = faqs } = Astro.props;
 ---
 
 <section id="preguntas" class="py-20 lg:py-28 max-xl:px-5 scroll-mt-28">
@@ -8,7 +11,7 @@ import { faqs } from "@/core/OfferData";
             Preguntas frecuentes.
         </h2>
         <div class="border-b border-white/10">
-            {faqs.map((f) => (
+            {items.map((f) => (
                 <details class="faq group border-t border-white/10">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-[1.3rem] font-semibold tracking-[-0.02em]">
                         {f.q}

@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import SolutionHero from "@/sections/solutions/SolutionHero.astro";
+import SectionTitle from "@/sections/solutions/SectionTitle.astro";
+import CaseCards from "@/sections/solutions/CaseCards.astro";
+import RelatedSolutions from "@/sections/solutions/RelatedSolutions.astro";
+import HowWeWork from "@/sections/services/HowWeWork.astro";
+import Faq from "@/sections/services/Faq.astro";
+import FoxRoomsDashboard from "@/assets/images/modules/foxrooms/dashboard.png";
+import { seoPages } from "@/core/SeoData";
+import { faqJsonLd, serviceJsonLd } from "@/core/SolutionsData";
+
+export const prerender = true;
+
+const seo = seoPages.customSoftware;
+
+const builds = [
+    ["Ventas y clientes", "Cotizaciones, seguimiento de oportunidades, historial de cada cliente y recordatorios."],
+    ["Compras y almacén", "Pedidos internos, comparación de proveedores, órdenes de compra y stock."],
+    ["Reservas y citas", "Calendarios, disponibilidad, confirmaciones y cobros en un mismo lugar."],
+    ["Personal y campo", "Asistencia, turnos, tareas y reportes que el equipo llena desde el celular."],
+    ["Cobros y facturación", "Pagos, vencimientos, caja e integración con facturación electrónica."],
+    ["Documentos y aprobaciones", "Solicitudes, permisos por rol, PDF, certificados y registro de quién hizo qué."],
+    ["Reportes para decidir", "Los números de tu negocio al día, sin armar el Excel cada fin de mes."],
+    ["Tu propio producto", "Plataformas con usuarios y suscripciones, si lo que quieres es vender software."],
+];
+
+const fits = [
+    "La información vive en varios Excel, cuadernos y chats, y alguien la copia a mano.",
+    "Tu forma de trabajar no entra en los sistemas que ya probaste.",
+    "Nadie sabe en qué quedó un pedido sin preguntar por WhatsApp.",
+    "Quieres crecer sin contratar a más personas solo para llenar datos.",
+];
+const doesNotFit = [
+    "Tu proceso es estándar y un programa ya hecho lo cubre bien.",
+    "Todavía cambias tu forma de trabajar cada semana.",
+    "Nadie en la empresa puede dedicar tiempo a revisar los avances.",
+];
+
+const faqs = [
+    { q: "¿Qué es un software a medida?", a: "Es un sistema construido para la forma en que trabaja tu empresa: tus pasos, tus roles, tus reglas y tus reportes. En un programa ya hecho, es tu equipo el que se adapta." },
+    { q: "¿Qué necesito tener listo para empezar?", a: "Solo poder contarnos cómo trabajas hoy. Los Excel, formatos o cuadernos que ya usas ayudan mucho. El alcance, las pantallas y el cronograma los definimos contigo." },
+    { q: "¿Se puede empezar por una parte?", a: "Sí, y suele ser lo mejor. Se empieza por el proceso que más problemas da, tu equipo lo usa y después se suman módulos." },
+    { q: "¿Se conecta con lo que ya uso?", a: "Depende de si esa herramienta permite conexiones. Lo revisamos antes de cotizar. Si no las permite, vemos si conviene importar los datos o reemplazarla." },
+    { q: "¿El código es mío?", a: "Sí. El repositorio, el dominio y las cuentas de hosting quedan a nombre de tu empresa desde el inicio." },
+    { q: "¿Cuánto cuesta?", a: "Cada proyecto se cotiza según su alcance, porque dos sistemas con el mismo nombre pueden ser muy distintos por dentro. Conversamos sobre tu proceso y con eso preparamos la propuesta." },
+];
+---
+
+<Layout
+    {...seo}
+    breadcrumbs={[{ name: "Software a medida", path: seo.path }]}
+    jsonLd={[serviceJsonLd("Desarrollo de software a medida", seo.description, { "@type": "Country", name: "Perú" }), faqJsonLd(faqs)]}
+>
+    <SolutionHero
+        lead="Creamos el sistema que tu operación necesita, sea del rubro que sea. Tú nos cuentas cómo trabajas hoy y nosotros lo convertimos en un software que tu equipo usa todos los días."
+        whatsapp="Hola FoxCode, quiero conversar sobre un software a medida para mi empresa."
+    >
+        Software a medida <span class="text-primary">para empresas en Perú.</span>
+        <Image
+            slot="visual"
+            src={FoxRoomsDashboard}
+            alt="Panel de FoxRooms, un sistema creado por FoxCode"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 580px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full rounded-[14px] border border-white/15"
+        />
+    </SolutionHero>
+
+    <section class="py-20 lg:py-28 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Qué podemos construir." text="Partimos del problema, no de un catálogo. Estos son los procesos que más se convierten en sistema." />
+            <dl class="mt-14 grid gap-x-12 border-b border-white/10 md:grid-cols-2">
+                {builds.map(([title, text]) => (
+                    <div class="border-t border-white/10 py-6">
+                        <dt class="font-display text-[1.6rem] leading-none">{title}</dt>
+                        <dd class="mt-2 max-w-[48ch] text-neutral-300">{text}</dd>
+                    </div>
+                ))}
+            </dl>
+            <p class="mt-8 text-neutral-300">
+                ¿Lo tuyo no está en la lista?
+                <button type="button" class="text-primary underline underline-offset-4" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-us-modal" data-hs-overlay="#contact-us-modal">Cuéntanos cómo funciona</button>
+                y te decimos si tiene sentido construirlo.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="¿Te conviene uno a medida?" text="No siempre. Preferimos decírtelo antes de empezar." />
+            <div class="mt-14 grid gap-12 md:grid-cols-[1.2fr_1fr]">
+                <div>
+                    <h3 class="font-display text-[1.75rem] leading-none text-primary">Sí, cuando</h3>
+                    <ul class="mt-5 space-y-4 text-lg leading-relaxed">{fits.map((t) => <li>{t}</li>)}</ul>
+                </div>
+                <div>
+                    <h3 class="font-display text-[1.75rem] leading-none text-neutral-300">Todavía no, cuando</h3>
+                    <ul class="mt-5 space-y-4 leading-relaxed text-neutral-300">{doesNotFit.map((t) => <li>{t}</li>)}</ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Sistemas que ya hicimos." text="Rubros distintos, el mismo punto de partida: entender cómo se trabaja." />
+            <CaseCards ids={["dyc", "foxrooms", "contralio", "enlamesa"]} />
+        </div>
+    </section>
+
+    <HowWeWork />
+    <Faq items={faqs} />
+    <RelatedSolutions />
+</Layout>

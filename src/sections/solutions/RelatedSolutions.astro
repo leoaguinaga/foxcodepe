@@ -1,0 +1,24 @@
+---
+import { solutions } from "@/core/SolutionsData";
+import SectionTitle from "./SectionTitle.astro";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+const related = solutions.filter((s) => s.href !== path);
+---
+
+<section class="py-20 lg:py-28 max-xl:px-5">
+    <div class="w-full max-w-6xl mx-auto">
+        <SectionTitle title="Sigue por aquí." />
+        <ul class="mt-12 border-b border-white/10">
+            {related.map((s) => (
+                <li class="border-t border-white/10">
+                    <a href={s.href} class="group grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[1fr_1fr_auto] sm:items-center">
+                        <span class="font-display text-[1.75rem] leading-none transition-colors group-hover:text-primary">{s.label}</span>
+                        <span class="text-neutral-300">{s.text}</span>
+                        <svg class="hidden size-5 transition-transform group-hover:translate-x-1 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>

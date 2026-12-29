@@ -1,0 +1,91 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SolutionHero from "@/sections/solutions/SolutionHero.astro";
+import SectionTitle from "@/sections/solutions/SectionTitle.astro";
+import RelatedSolutions from "@/sections/solutions/RelatedSolutions.astro";
+import Faq from "@/sections/services/Faq.astro";
+import { seoPages } from "@/core/SeoData";
+import { faqJsonLd } from "@/core/SolutionsData";
+
+export const prerender = true;
+
+const seo = seoPages.cost;
+
+const factors = [
+    ["Procesos", "Un solo flujo, por ejemplo cotizaciones", "Varias áreas que dependen entre sí"],
+    ["Roles y permisos", "Todos ven y hacen lo mismo", "Aprobaciones por cargo, área o monto"],
+    ["Integraciones", "El sistema trabaja solo", "Facturación, pagos, bancos u otros programas"],
+    ["Datos actuales", "Se empieza de cero", "Años de Excel por ordenar y migrar"],
+    ["Dispositivos", "Web que funciona en el celular", "Apps en tiendas o uso sin conexión"],
+    ["Reportes", "Listados y totales", "Tableros por área con cálculos propios"],
+];
+
+const quote = [
+    ["Alcance escrito", "Qué módulos incluye y, sobre todo, qué queda fuera."],
+    ["Etapas con entregables", "Qué recibes en cada una y cuándo puedes probarlo."],
+    ["Propiedad", "A nombre de quién quedan el código, el dominio y las cuentas."],
+    ["Costos de terceros", "Hosting, correos, mapas o facturación: cuáles hay y quién los paga."],
+    ["Después del lanzamiento", "Cuánto dura el soporte y qué se considera un cambio nuevo."],
+];
+
+const faqs = [
+    { q: "¿Por qué no publican una lista de precios?", a: "Porque sería engañosa. Un sistema de ventas para tres personas y uno para tres sedes se llaman igual, pero no requieren el mismo trabajo. Cotizamos después de entender tu proceso." },
+    { q: "¿Qué necesitan para cotizar?", a: "Una conversación sobre cómo trabajas hoy, quiénes usarían el sistema y qué problema quieres resolver primero. Si tienes Excel o formatos, tráelos." },
+    { q: "¿Puedo empezar con un presupuesto limitado?", a: "Dinos con cuánto cuentas. Con ese dato proponemos una primera versión que resuelva lo más importante y dejamos el resto para después, o te decimos si no alcanza." },
+    { q: "¿Es mejor pagar una suscripción a un programa ya hecho?", a: "Si cubre tu proceso, sí. Uno a medida tiene sentido cuando pagas por funciones que no usas, o cuando igual terminas llevando la mitad del trabajo en Excel." },
+    { q: "¿Hay pagos después de la entrega?", a: "Normalmente sí: hosting, dominio y los servicios externos que use tu sistema. También el mantenimiento, cuando termina el periodo incluido. Debe quedar claro en la propuesta." },
+];
+---
+
+<Layout {...seo} breadcrumbs={[{ name: "Software a medida", path: "/software-a-medida" }, { name: "Cuánto cuesta", path: seo.path }]} jsonLd={[faqJsonLd(faqs)]}>
+    <SolutionHero
+        lead="No hay un precio único: depende de cuántos procesos cubre, quiénes lo usan y con qué se conecta. Aquí te explicamos qué mueve una cotización, para que sepas qué pedir y cómo comparar."
+        whatsapp="Hola FoxCode, quiero cotizar un software a medida. Les cuento lo que necesito:"
+    >
+        ¿Cuánto cuesta un <span class="text-primary">software a medida</span> en Perú?
+    </SolutionHero>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Qué hace subir o bajar el costo." text="Pagas por horas de trabajo de un equipo. Todo lo que agrega casos, reglas o conexiones agrega horas." />
+            <dl class="mt-12 border-b border-white/10">
+                {factors.map(([name, low, high]) => (
+                    <div class="grid gap-x-10 gap-y-3 border-t border-white/10 py-6 sm:grid-cols-2 lg:grid-cols-[0.8fr_1fr_1fr] lg:items-baseline">
+                        <dt class="font-display text-[1.6rem] leading-none sm:col-span-2 lg:col-span-1">{name}</dt>
+                        <dd class="text-neutral-300"><span class="block text-sm text-neutral-400">Más simple</span>{low}</dd>
+                        <dd class="text-neutral-100"><span class="block text-sm text-primary">Más trabajo</span>{high}</dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+            <h2 class="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] text-balance">Cómo gastar menos sin arruinar el proyecto.</h2>
+            <div class="max-w-[62ch] space-y-5 text-lg leading-relaxed text-neutral-300">
+                <p><strong class="text-white">Empieza por un solo problema.</strong> Elige el proceso que más tiempo o dinero te hace perder. Un sistema pequeño que se usa vale más que uno grande a medias.</p>
+                <p><strong class="text-white">Decide quién responde.</strong> Una persona de tu empresa que conozca el proceso y conteste rápido evita rehacer trabajo.</p>
+                <p><strong class="text-white">Prueba antes de programar.</strong> Corregir un prototipo es mucho más barato que corregir un sistema terminado.</p>
+                <p><strong class="text-white">No reconstruyas lo que ya funciona.</strong> Si una herramienta que usas hace bien su parte, a veces conviene conectarla.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Qué debe decir una buena cotización." text="Sirve para la nuestra y para la de cualquier otro proveedor. Si falta algo, pregúntalo antes de firmar." />
+            <dl class="mt-12 border-b border-white/10">
+                {quote.map(([title, text]) => (
+                    <div class="grid gap-2 border-t border-white/10 py-6 md:grid-cols-[1fr_1.4fr] md:items-baseline">
+                        <dt class="font-display text-[1.6rem] leading-none">{title}</dt>
+                        <dd class="text-neutral-300">{text}</dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+    </section>
+
+    <Faq items={faqs} />
+    <RelatedSolutions />
+</Layout>

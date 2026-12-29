@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 
 function getSiteUrl() {
-    const rawSiteUrl = import.meta.env.PUBLIC_SITE_URL || "https://foxcode.pe";
+    const rawSiteUrl = import.meta.env.PUBLIC_SITE_URL || "https://foxcodepe.com";
 
     return rawSiteUrl.endsWith("/") ? rawSiteUrl : `${rawSiteUrl}/`;
 }

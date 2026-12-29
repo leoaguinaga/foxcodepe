@@ -110,14 +110,14 @@ export interface EngagementModel {
     recommended: boolean;
 }
 
-// Montos de referencia tomados del catálogo anterior; confirmar antes de publicar.
+// Sin montos: todo se cotiza según el alcance.
 export const models: EngagementModel[] = [
     {
         id: "diagnostico",
         name: "Diagnóstico técnico",
         when: "Para empezar",
-        price: "S/850",
-        priceNote: "precio fijo",
+        price: "Por cotización",
+        priceNote: "según alcance",
         features: [
             "Sesión de alcance con el equipo",
             "Arquitectura y tecnologías recomendadas",
@@ -130,8 +130,8 @@ export const models: EngagementModel[] = [
         id: "proyecto",
         name: "Proyecto por alcance",
         when: "Lo más común",
-        price: "desde S/6,500",
-        priceNote: "precio cerrado",
+        price: "Por cotización",
+        priceNote: "según alcance",
         features: [
             "Web, backend y mobile, juntos o por separado",
             "Entregas semanales en staging",

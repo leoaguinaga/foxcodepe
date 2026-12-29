@@ -6,12 +6,14 @@ import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
+  // Dominio canónico: sin www.
+  site: "https://foxcodepe.com",
   output: "server",
   // /productos se integró en /proyectos (los productos propios tienen su filtro).
   redirects: {
     "/productos": { status: 301, destination: "/proyectos?f=producto" },
-    // FoxRooms pasó a llamarse Hospedia.
-    "/proyectos/foxrooms": { status: 301, destination: "/proyectos/hospedia" },
+    // El producto de hoteles vuelve a llamarse FoxRooms.
+    "/proyectos/hospedia": { status: 301, destination: "/proyectos/foxrooms" },
   },
   adapter: vercel({
     webAnalytics: {
