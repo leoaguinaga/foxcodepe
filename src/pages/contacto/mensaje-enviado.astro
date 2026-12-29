@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Confirmation from "@/sections/contact/Confirmation.astro";
+
+export const prerender = true;
+---
+
+<Layout title="Mensaje enviado" description="FoxCode recibió tu mensaje." path="/contacto/mensaje-enviado" noindex cta={false}>
+    <Confirmation title="Recibimos tu mensaje.">
+        <p>Te respondemos a <strong class="text-white" data-sent="email">tu correo</strong> en menos de 24 horas hábiles.</p>
+        <p class="mt-4">¿Prefieres adelantar la conversación? <a href="/contacto" class="text-primary underline underline-offset-4">Agenda 30 minutos</a>.</p>
+    </Confirmation>
+</Layout>

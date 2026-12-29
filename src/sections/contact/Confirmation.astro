@@ -1,0 +1,41 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+---
+
+<!-- Sin un envío previo no hay nada que confirmar: vuelve a contacto antes de contar la visita. -->
+<script is:inline>
+    try {
+        const sent = JSON.parse(sessionStorage.getItem("fox:sent") || "null");
+        if (!sent || sent.path !== location.pathname.replace(/\/$/, "")) location.replace("/contacto");
+    } catch {
+        location.replace("/contacto");
+    }
+</script>
+
+<section class="max-xl:px-5 pt-24 pb-20 md:pt-32 md:pb-28">
+    <div class="mx-auto w-full max-w-6xl">
+        <div class="flex size-14 items-center justify-center rounded-full bg-emerald-500/15">
+            <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7" /></svg>
+        </div>
+        <h1 class="mt-8 font-display text-[clamp(3rem,6.4vw,5.75rem)] leading-[0.92] text-balance">{title}</h1>
+        <div class="mt-7 max-w-[36rem] text-lg leading-relaxed text-neutral-300"><slot /></div>
+        <div class="mt-9 flex flex-wrap gap-2.5">
+            <a href="/proyectos" class="rounded-full bg-primary px-5 py-3 font-medium text-white transition hover:bg-primary-dark active:scale-[0.96]">Ver proyectos</a>
+            <a href="/" class="rounded-full bg-white/5 px-5 py-3 font-medium text-white transition hover:bg-white/10 active:scale-[0.96]">Volver al inicio</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Completa los datos del envío; se escriben como texto, nunca como HTML.
+    try {
+        const sent = JSON.parse(sessionStorage.getItem("fox:sent") ?? "null") as Record<string, string> | null;
+        document.querySelectorAll<HTMLElement>("[data-sent]").forEach((el) => {
+            const value = sent?.[el.dataset.sent ?? ""];
+            if (value) el.textContent = value;
+        });
+    } catch {
+        /* Se queda el texto genérico. */
+    }
+</script>

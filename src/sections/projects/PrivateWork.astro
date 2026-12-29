@@ -16,9 +16,9 @@ const { example } = Astro.props;
                 público, pero sí recorrerlos contigo en una llamada, con datos de prueba y sin exponer nada del cliente.
             </p>
             <div class="pw-actions">
-                <button type="button" class="pj-btn pj-btn-primary" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-us-modal" data-hs-overlay="#contact-us-modal">
+                <a href="/contacto" class="pj-btn pj-btn-primary">
                     Agenda una demo guiada<Icon name="right" />
-                </button>
+                </a>
                 <a class="pj-btn pj-btn-ghost" href={`/proyectos/${example.id}`}>Ver un caso de intranet<span class="sr-only">: {example.data.nombre}</span></a>
             </div>
         </div>

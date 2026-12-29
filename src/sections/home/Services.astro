@@ -3,10 +3,10 @@
 // diagnóstico como puerta de entrada.
 const services = [
     { href: "/software-a-medida", title: "Software a medida", text: "El sistema que tu empresa necesita, del rubro que sea." },
-    { href: "/servicios#web", title: "Desarrollo web", text: "Sistemas, paneles y plataformas SaaS a la medida de tu operación." },
+    { href: "/servicios/desarrollo-web", title: "Desarrollo web", text: "Webs corporativas y landing pages para que te encuentren y te escriban." },
     { href: "/servicios#backend", title: "Backend y APIs", text: "Datos, integraciones con SUNAT y pagos, e infraestructura que escala." },
-    { href: "/servicios#mobile", title: "Desarrollo móvil", text: "Apps para iOS y Android conectadas a tu mismo backend." },
-    { title: "Diagnóstico técnico", text: "Alcance, arquitectura y cronograma antes de escribir código." },
+    { href: "/servicios/aplicaciones-moviles", title: "Desarrollo móvil", text: "Apps para iOS y Android conectadas a tu mismo backend." },
+    { href: "/servicios/diagnostico-tecnico", title: "Diagnóstico técnico", text: "Alcance, arquitectura y cronograma antes de escribir código." },
 ];
 ---
 
@@ -27,28 +27,11 @@ const services = [
             {
                 services.map((s) => (
                     <li>
-                        {s.href ? (
-                            <a href={s.href} class="service">
-                                <span class="title font-display">{s.title}</span>
-                                <span class="text">{s.text}</span>
-                                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                            </a>
-                        ) : (
-                            <button
-                                type="button"
-                                class="service w-full text-left"
-                                aria-haspopup="dialog"
-                                aria-expanded="false"
-                                aria-controls="contact-us-modal"
-                                data-hs-overlay="#contact-us-modal"
-                            >
-                                <span class="title font-display">{s.title}</span>
-                                <span class="text">
-                                    {s.text}
-                                </span>
-                                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                            </button>
-                        )}
+                        <a href={s.href} class="service">
+                            <span class="title font-display">{s.title}</span>
+                            <span class="text">{s.text}</span>
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                        </a>
                     </li>
                 ))
             }
@@ -57,16 +40,11 @@ const services = [
         <p class="mt-8 text-neutral-300">
             El diseño de interfaz, las pruebas y el despliegue van incluidos en cada proyecto.
             ¿Tienes algo distinto en mente?
-            <button
-                type="button"
+            <a href="/contacto"
                 class="text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary transition"
-                aria-haspopup="dialog"
-                aria-expanded="false"
-                aria-controls="contact-us-modal"
-                data-hs-overlay="#contact-us-modal"
             >
                 Cuéntanos tu proyecto
-            </button>
+            </a>
             y lo vemos juntos.
         </p>
     </div>

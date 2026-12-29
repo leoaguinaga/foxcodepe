@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Confirmation from "@/sections/contact/Confirmation.astro";
+
+export const prerender = true;
+---
+
+<Layout title="Reunión agendada" description="Tu reunión con FoxCode quedó reservada." path="/contacto/reunion-agendada" noindex cta={false}>
+    <Confirmation title="Tu reunión quedó reservada.">
+        <p>Te esperamos el <strong class="text-white" data-sent="when">día y la hora que elegiste</strong>. Dura 30 minutos.</p>
+        <p class="mt-4">Te enviaremos la invitación con el enlace de Google Meet a <strong class="text-white" data-sent="email">tu correo</strong>.</p>
+    </Confirmation>
+</Layout>

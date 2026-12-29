@@ -95,7 +95,7 @@ export default function Terms() {
                 <p className="text-neutral-300 text-sm">
                     Si tienes preguntas sobre estos Términos y Condiciones, puedes contactarnos en:
                     <span className="text-primary hover:underline font-semibold">
-                        <a href="mailto:contacto@foxcode.com"> contacto@foxcode.com</a>
+                        <a href="mailto:foxcode.pe@outlook.com"> foxcode.pe@outlook.com</a>
                     </span>
                 </p>
 

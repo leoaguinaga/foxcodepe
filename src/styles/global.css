@@ -314,7 +314,7 @@ html {
   .animate-spin-slow { animation: none; }
 }
 
-/* Agenda de reuniones y modal de contacto (MeetingScheduler, ContactUsModal).
+/* Agenda de reuniones y formulario de contacto (MeetingScheduler, ContactForm).
    Curvas: ease-out fuerte para lo que entra; ease-in-out para lo que cambia
    de tamaño en pantalla. Todo con transiciones para que se pueda interrumpir. */
 :root {

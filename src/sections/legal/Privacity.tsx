@@ -99,7 +99,7 @@ export default function Privacity() {
                     Si tienes preguntas sobre esta Política de Privacidad o deseas ejercer tus derechos,
                     puedes comunicarte con nosotros a través del siguiente correo electrónico:
                     <span className="text-primary hover:underline font-semibold">
-                        <a href="mailto:contacto@foxcode.com"> contacto@foxcode.com</a>
+                        <a href="mailto:foxcode.pe@outlook.com"> foxcode.pe@outlook.com</a>
                     </span>
                 </p>
 

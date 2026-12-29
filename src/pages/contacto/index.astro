@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Schedule from "@/sections/home/Schedule.astro";
+import ContactForm from "@/components/ContactForm";
+import { seoPages, siteSeo } from "@/core/SeoData";
+import { whatsappLink } from "@/core/SolutionsData";
+
+export const prerender = true;
+
+const channels = [
+    { label: "WhatsApp", value: "+51 907 280 391", href: whatsappLink("Hola FoxCode, quiero conversar sobre un proyecto."), external: true },
+    { label: "Correo", value: siteSeo.email, href: `mailto:${siteSeo.email}` },
+    { label: "Teléfono", value: "+51 907 280 391", href: `tel:${siteSeo.phone}` },
+];
+---
+
+<Layout {...seoPages.contact} breadcrumbs={[{ name: "Contacto", path: "/contacto" }]} cta={false}>
+    <Schedule page />
+
+    <section id="mensaje" class="scroll-mt-28 py-16 lg:py-24 max-xl:px-5">
+        <div class="mx-auto grid w-full max-w-6xl gap-10 border-t border-white/10 pt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:pt-24">
+            <div>
+                <h2 class="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] text-balance">¿Prefieres escribirnos?</h2>
+                <p class="mt-6 max-w-md text-neutral-300">
+                    No necesitas tenerlo todo definido. Te respondemos en menos de 24 horas hábiles.
+                </p>
+                <dl class="mt-10 max-w-md border-b border-white/10">
+                    {channels.map((c) => (
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-white/10 py-4">
+                            <dt class="text-neutral-400">{c.label}</dt>
+                            <dd><a href={c.href} target={c.external ? "_blank" : undefined} rel={c.external ? "noopener noreferrer" : undefined} class="font-medium text-white underline decoration-white/20 underline-offset-4 transition hover:decoration-primary">{c.value}</a></dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+            <div class="min-w-0">
+                <ContactForm client:visible />
+            </div>
+        </div>
+    </section>
+</Layout>

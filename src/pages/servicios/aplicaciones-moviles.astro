@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import SolutionHero from "@/sections/solutions/SolutionHero.astro";
+import SectionTitle from "@/sections/solutions/SectionTitle.astro";
+import DefinitionGrid from "@/sections/solutions/DefinitionGrid.astro";
+import RelatedSolutions from "@/sections/solutions/RelatedSolutions.astro";
+import Faq from "@/sections/services/Faq.astro";
+import MockupEnLaMesa from "@/assets/images/mockup-enlamesa.webp";
+import MockupContralio from "@/assets/images/mockup-contralio.webp";
+import { seoPages } from "@/core/SeoData";
+import { faqJsonLd, serviceJsonLd } from "@/core/SolutionsData";
+
+export const prerender = true;
+
+const seo = seoPages.mobile;
+
+const uses = [
+    ["Equipo en campo", "Visitas, entregas, inspecciones o asistencia registradas desde donde ocurre el trabajo."],
+    ["Clientes frecuentes", "Pedidos, reservas, puntos o pagos para personas que vuelven seguido."],
+    ["Zonas sin señal", "La información se guarda en el teléfono y se envía cuando vuelve la conexión."],
+    ["Avisos al momento", "Notificaciones cuando hay un pedido nuevo, una aprobación pendiente o un cambio de estado."],
+];
+
+const appWhen = ["La gente la va a usar varias veces por semana.", "Tiene que funcionar sin internet.", "Necesita funciones del teléfono, como ubicación en segundo plano o Bluetooth."];
+const webWhen = ["Se usa de vez en cuando y nadie querría instalar algo.", "Quieres probar la idea antes de invertir más.", "Tu equipo alterna entre computadora y celular."];
+
+const faqs = [
+    { q: "¿Se hace para iPhone y Android?", a: "Sí. Al definir el alcance vemos si necesitas las dos plataformas desde el inicio o si conviene empezar por la que más usan tus clientes o tu equipo." },
+    { q: "¿Ustedes la publican en App Store y Google Play?", a: "Sí. Las cuentas de desarrollador se crean a nombre de tu empresa. Apple y Google cobran esas cuentas por separado y revisan cada app antes de publicarla." },
+    { q: "¿Una app necesita también un sistema web?", a: "Casi siempre necesita un lugar donde guardar los datos y un panel para administrarlos. Si ya tienes un sistema con conexión disponible, revisamos si se puede aprovechar." },
+    { q: "¿Se puede empezar con una web y hacer la app después?", a: "Sí. Si el sistema se construye pensando en eso, la app usa la misma información y no se empieza de cero." },
+    { q: "¿Cuánto cuesta una app?", a: "Se cotiza según lo que debe hacer, las plataformas y con qué se conecta. Cuéntanos la idea y te decimos qué incluiría una primera versión." },
+];
+---
+
+<Layout
+    {...seo}
+    breadcrumbs={[{ name: "Desarrollo", path: "/servicios" }, { name: "Aplicaciones móviles", path: seo.path }]}
+    jsonLd={[serviceJsonLd("Desarrollo de aplicaciones móviles", seo.description, { "@type": "Country", name: "Perú" }, "Desarrollo de aplicaciones móviles"), faqJsonLd(faqs)]}
+>
+    <SolutionHero
+        lead="Apps para iOS y Android conectadas al sistema de tu empresa. Y si con una web te alcanza, te lo decimos antes de empezar."
+        whatsapp="Hola FoxCode, quiero conversar sobre una aplicación móvil."
+    >
+        Aplicaciones móviles <span class="text-primary">para tu negocio.</span>
+        <figure slot="visual">
+            <div class="flex items-end justify-center gap-6">
+                <Image src={MockupEnLaMesa} alt="En La Mesa en un teléfono" widths={[240, 480]} sizes="240px" loading="eager" class="w-[42%] max-w-60" />
+                <Image src={MockupContralio} alt="Contralio en un teléfono" widths={[240, 480]} sizes="240px" loading="eager" class="w-[42%] max-w-60" />
+            </div>
+            <figcaption class="mt-6 text-center text-sm text-neutral-400">En La Mesa y Contralio: productos web nuestros, usados desde el celular.</figcaption>
+        </figure>
+    </SolutionHero>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Dónde una app hace la diferencia." />
+            <DefinitionGrid items={uses} />
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="¿App o web en el celular?" text="Una web también se usa desde el teléfono, sin instalar nada. A veces es la mejor primera versión." />
+            <div class="mt-14 grid gap-12 md:grid-cols-2">
+                <div>
+                    <h3 class="font-display text-[1.75rem] leading-none text-primary">Conviene una app si</h3>
+                    <ul class="mt-5 space-y-4 text-lg leading-relaxed">{appWhen.map((t) => <li>{t}</li>)}</ul>
+                </div>
+                <div>
+                    <h3 class="font-display text-[1.75rem] leading-none">Basta una web si</h3>
+                    <ul class="mt-5 space-y-4 text-lg leading-relaxed text-neutral-300">{webWhen.map((t) => <li>{t}</li>)}</ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <Faq items={faqs} />
+    <RelatedSolutions />
+</Layout>

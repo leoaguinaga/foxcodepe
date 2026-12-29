@@ -42,11 +42,11 @@ export const faqJsonLd = (items: Faq[]) => ({
     })),
 });
 
-export const serviceJsonLd = (name: string, description: string, area: Record<string, string>) => ({
+export const serviceJsonLd = (name: string, description: string, area: Record<string, string>, serviceType = "Desarrollo de software a medida") => ({
     "@type": "Service",
     name,
     description,
-    serviceType: "Desarrollo de software a medida",
+    serviceType,
     provider: { "@id": "https://foxcodepe.com/#organization" },
     areaServed: area,
 });

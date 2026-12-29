@@ -2,7 +2,7 @@
 import Navbar from "@/v2/sections/shared/Navbar.astro";
 import Footer from "@/v2/sections/shared/Footer.astro";
 import CTA from "@/v2/sections/shared/CTA.astro";
-import ContactUsModal from "@/components/ContactUsModal";
+import ContactForm from "@/components/ContactForm";
 import LinksSidebar from "@/v2/components/LinksSidebar.astro";
 import { type SeoPage } from "@/core/SeoData";
 import { siteSeo } from "@/v2/core/SeoData";
@@ -144,7 +144,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c
 		<div id="contact-us-modal" 
 			class="size-full hs-overlay hidden fixed top-0 start-0 z-80 overflow-x-hidden overflow-y-auto hs-overlay hs-overlay-backdrop-open:bg-black/50 hs-overlay hs-overlay-backdrop-open:backdrop-blur-2xl"
 			role="dialog" tabindex="-1" aria-labelledby="contact-us-modal-label">
-			<ContactUsModal client:only="react" />
+			<ContactForm client:only="react" />
 		</div>
 
 		<!-- Solo mientras /v2 convive con el sitio actual. -->

@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import SolutionHero from "@/sections/solutions/SolutionHero.astro";
+import SectionTitle from "@/sections/solutions/SectionTitle.astro";
+import DefinitionGrid from "@/sections/solutions/DefinitionGrid.astro";
+import CaseCards from "@/sections/solutions/CaseCards.astro";
+import RelatedSolutions from "@/sections/solutions/RelatedSolutions.astro";
+import Faq from "@/sections/services/Faq.astro";
+import { seoPages } from "@/core/SeoData";
+import { faqJsonLd, serviceJsonLd } from "@/core/SolutionsData";
+
+export const prerender = true;
+
+const seo = seoPages.web;
+const hero = (await getEntry("proyectos", "dyc-web"))!;
+
+const types = [
+    ["Web corporativa", "Quién eres, qué haces y tus trabajos, con una página por servicio para que te encuentren por cada uno."],
+    ["Landing page", "Una sola página para una campaña o un producto, con un objetivo: que te escriban, coticen o reserven."],
+    ["Web con panel", "Publicas proyectos, noticias o productos por tu cuenta, sin depender de un programador."],
+    ["Web conectada a tu sistema", "Los formularios llegan a tu panel como clientes nuevos y lo que registras se publica en la web."],
+];
+
+const faqs = [
+    { q: "¿Necesito una web o un sistema?", a: "Una web sirve para que te conozcan y te contacten. Un sistema sirve para trabajar: registrar pedidos, aprobar compras o controlar pagos. Si necesitas las dos cosas, se pueden conectar." },
+    { q: "¿Mi web va a aparecer en Google?", a: "La entregamos preparada para que Google pueda leerla: estructura, títulos, velocidad y mapa del sitio. La posición depende también de tu competencia, tu contenido y el tiempo, así que nadie serio puede garantizarla." },
+    { q: "¿Puedo cambiar los textos y las fotos yo mismo?", a: "Sí, si la web incluye un panel. Si casi nunca cambia, puede convenir no pagarlo y pedirnos los cambios puntuales. Lo definimos al cotizar." },
+    { q: "Ya tengo una web. ¿Pueden rehacerla?", a: "Sí. Revisamos qué páginas ya reciben visitas para conservar sus direcciones o redirigirlas, y no perder lo que ya ganaste en Google." },
+    { q: "¿El dominio queda a mi nombre?", a: "Sí. El dominio, el código y las cuentas de hosting quedan a nombre de tu empresa." },
+];
+---
+
+<Layout
+    {...seo}
+    breadcrumbs={[{ name: "Desarrollo", path: "/servicios" }, { name: "Desarrollo web", path: seo.path }]}
+    jsonLd={[serviceJsonLd("Desarrollo web", seo.description, { "@type": "Country", name: "Perú" }, "Desarrollo web"), faqJsonLd(faqs)]}
+>
+    <SolutionHero
+        lead="Webs corporativas y landing pages rápidas, claras y hechas para tu negocio. Quien entra entiende qué ofreces y sabe cómo contactarte."
+        whatsapp="Hola FoxCode, quiero conversar sobre una web para mi empresa."
+    >
+        Desarrollo web <span class="text-primary">para empresas.</span>
+        <Image
+            slot="visual"
+            src={hero.data.captura!}
+            alt={hero.data.capturaAlt ?? "Web de D&C Ingeniería"}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 580px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full rounded-[14px] border border-white/15"
+        />
+    </SolutionHero>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Qué web necesitas." text="Depende de lo que quieres que haga la persona que entra." />
+            <DefinitionGrid items={types} />
+            <p class="mt-8 max-w-[65ch] text-neutral-300">
+                ¿Buscas controlar ventas, compras o personal? Eso ya es un sistema:
+                mira <a href="/software-a-medida" class="text-primary underline underline-offset-4">software a medida</a>.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 max-xl:px-5">
+        <div class="w-full max-w-6xl mx-auto">
+            <SectionTitle title="Webs que ya hicimos." />
+            <CaseCards ids={["hitech", "pressig", "kosama", "velas"]} />
+        </div>
+    </section>
+
+    <Faq items={faqs} />
+    <RelatedSolutions />
+</Layout>
